@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5w0HTugpB9o8WirM6Z7XZwOnrfXdt5iVLZCjNXdPwpg=' 'sha256-PPAcFwLxRdGA0+TCqJCRWWDsj4t1XyHoVHKOI3BycQI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ezegyfiok.goatcounter.com; media-src 'self'; font-src 'self'; connect-src https://api.web3forms.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5w0HTugpB9o8WirM6Z7XZwOnrfXdt5iVLZCjNXdPwpg=' 'sha256-UXSvMXZlOGHl6LQVELuT2JjqmYTYJPA8luHD08Vzju0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ezegyfiok.goatcounter.com; media-src 'self'; font-src 'self'; connect-src https://api.web3forms.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BeállIT – Weboldal, online foglaló és IT kisvállalkozásoknak | Siófok</title>
@@ -626,7 +626,7 @@ html.q-lock, html.q-lock body { overflow: hidden; }
           <a class="btn btn-primary" href="#ajanlat">Kérj ingyenes ajánlatot</a>
           <a class="btn btn-ghost" href="#demo">Próbáld ki a foglalót</a>
         </div>
-        <p class="hero-cb">Inkább beszélnél? <button type="button" class="linkbtn" data-callback="hero">Kérj visszahívást</button></p>
+        <p class="hero-cb">Szóban könnyebb? <button type="button" class="linkbtn" data-callback="hero">Kérj visszahívást</button></p>
         <p class="hero-price"><span>Weboldal <b>49 990 Ft-tól</b></span></p>
         <a class="hero-plan" href="#ajanlat"><i aria-hidden="true"></i><span>Weboldalhoz és foglalóhoz <b>ingyenes látványtervet</b> küldünk az ajánlat mellé</span></a>
         <a class="hero-promo" href="#ajanlat" data-promo><span>Bevezető ajánlat: <b>−35%</b> <span class="promo-long">az első 5 ügyfelünknek, </span>még <b data-promo-left>3</b> hely szabad</span></a>
@@ -847,7 +847,7 @@ html.q-lock, html.q-lock body { overflow: hidden; }
           <div class="qtop"><span class="cbtag">Visszahívás</span><button class="qclose" id="cbClose" type="button" aria-label="Bezárás"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
           <div class="qbody" id="cbBody">
             <h3 id="cbTitle" tabindex="-1">Hívjunk vissza?</h3>
-            <p class="qhint">Add meg a számod, és egy munkanapon belül hívunk. Pár perc beszélgetés, semmire nem kötelez.</p>
+            <p class="qhint">Add meg a számod, és egy munkanapon belül hívunk. Pár perc beszélgetés, kötelezettség nélkül.</p>
             <div class="fields">
               <label for="cbName">Neved<input id="cbName" type="text" maxlength="80" autocomplete="name"></label>
               <label for="cbPhone">Telefonszám<input id="cbPhone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="+36 30 123 4567"></label>
@@ -1699,7 +1699,7 @@ html.q-lock, html.q-lock body { overflow: hidden; }
   });
 
   // Minden „Kérj ajánlatot” link egyből a kérdőívet nyitja
-  document.querySelectorAll('a[href="#ajanlat"]').forEach(function (a) {
+  document.querySelectorAll('a[href="#ajanlat"]:not(.hero-plan)').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       el('ajanlat').scrollIntoView({ behavior: 'auto', block: 'start' });
