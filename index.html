@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5w0HTugpB9o8WirM6Z7XZwOnrfXdt5iVLZCjNXdPwpg=' 'sha256-mFUU1FJTmjB9DupcIoLSADzfccDQBCsYH7EoNxDRlMc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ezegyfiok.goatcounter.com; media-src 'self'; font-src 'self'; connect-src https://api.web3forms.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5w0HTugpB9o8WirM6Z7XZwOnrfXdt5iVLZCjNXdPwpg=' 'sha256-PPAcFwLxRdGA0+TCqJCRWWDsj4t1XyHoVHKOI3BycQI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ezegyfiok.goatcounter.com; media-src 'self'; font-src 'self'; connect-src https://api.web3forms.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BeállIT – Weboldal, online foglaló és IT kisvállalkozásoknak | Siófok</title>
@@ -540,6 +540,21 @@ html.q-lock, html.q-lock body { overflow: hidden; }
 @media (max-width: 560px) { .qtop { padding: 14px 18px; } .qbody { padding: 22px 18px 6px; min-height: 0; } .qfoot { padding: 8px 18px 20px; } }
 .quote .qtop { transition: opacity .3s; }
 .qstart .qbody { min-height: 0; }
+.qstart .qfoot { gap: 10px; flex-wrap: wrap; }
+.hero-cb { margin-top: 14px; color: #B7C4DD; font-size: .98rem; }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.linkbtn:hover { color: #FFC531; }
+.cbdlg { width: min(480px, calc(100% - 32px)); }
+.cbdlg .qbody { min-height: 0; }
+.cbtag { flex: 1; font-weight: 700; font-size: .88rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cblbl { margin: 18px 0 8px; font-size: .85rem; font-weight: 700; }
+.cbwhen { display: flex; gap: 8px; flex-wrap: wrap; }
+.cbwhen .opt { flex: 1; text-align: center; min-width: 90px; }
+.cbwhen .opt[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.cbnote { margin-top: 16px; font-size: .85rem; }
+.cbok { text-align: center; padding: 18px 0 6px; }
+.cbok .tick { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px; background: #E3F7EC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312A15C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 32px no-repeat; }
+@media (max-width: 640px) { .qdlg.cbdlg { width: 100%; max-width: 100%; height: auto; max-height: 100dvh; margin: 0; top: auto; bottom: 0; } .qdlg.cbdlg .quote { height: auto; border-radius: 26px 26px 0 0; } .qdlg.cbdlg .qtop { padding-top: 18px; } }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* GYIK: maga a blokk is és a kérdések is külön nyithatók, animálva */
@@ -608,9 +623,10 @@ html.q-lock, html.q-lock body { overflow: hidden; }
         <h1><span class="w" style="--i:0">Beállítjuk</span> <span class="w" style="--i:1">a</span> <span class="w" style="--i:2">vállalkozásod</span> <span class="w" style="--i:3">digitális</span> <span class="w" style="--i:4">oldalát.</span></h1>
         <p class="lead">Weboldal, webáruház, online foglaló, egyedi céges rendszerek és IT kisvállalkozásoknak, akár most indulsz, akár évek óta működsz. Te a munkádra figyelsz, a technikát mi intézzük.</p>
         <div class="ctas">
-          <a class="btn btn-primary" href="#demo">Próbáld ki a foglalót</a>
-          <a class="btn btn-ghost" href="#szolgaltatasok">Mit tudunk beállítani?</a>
+          <a class="btn btn-primary" href="#ajanlat">Kérj ingyenes ajánlatot</a>
+          <a class="btn btn-ghost" href="#demo">Próbáld ki a foglalót</a>
         </div>
+        <p class="hero-cb">Inkább beszélnél? <button type="button" class="linkbtn" data-callback="hero">Kérj visszahívást</button></p>
         <p class="hero-price"><span>Weboldal <b>49 990 Ft-tól</b></span></p>
         <a class="hero-plan" href="#ajanlat"><i aria-hidden="true"></i><span>Weboldalhoz és foglalóhoz <b>ingyenes látványtervet</b> küldünk az ajánlat mellé</span></a>
         <a class="hero-promo" href="#ajanlat" data-promo><span>Bevezető ajánlat: <b>−35%</b> <span class="promo-long">az első 5 ügyfelünknek, </span>még <b data-promo-left>3</b> hely szabad</span></a>
@@ -813,7 +829,7 @@ html.q-lock, html.q-lock body { overflow: hidden; }
           <p class="qhint" id="qsHint">Kilenc rövid kérdés, nagyjából két perc. Ebből látjuk, hol tart most a vállalkozásod, és merre érdemes továbblépni.</p>
           <ul class="qintro"><li>Ingyenes, és nem kötelez semmire</li><li>Weboldalhoz és foglalóhoz látványtervet is küldünk</li><li>Egy munkanapon belül válaszolunk</li></ul>
         </div>
-        <div class="qfoot"><span></span><button class="btn btn-primary" id="qOpen" type="button">Kezdjük</button></div>
+        <div class="qfoot"><button class="btn btn-ghost btn-small" type="button" data-callback="kartya">Inkább hívj vissza</button><button class="btn btn-primary" id="qOpen" type="button">Kezdjük</button></div>
       </div>
       <dialog class="qdlg" id="qDlg" aria-labelledby="qTitle">
         <div class="quote" id="quote">
@@ -824,6 +840,29 @@ html.q-lock, html.q-lock body { overflow: hidden; }
             <button class="btn btn-ghost btn-small" id="qBack" type="button">Vissza</button>
             <button class="btn btn-primary" id="qNext" type="button">Tovább</button>
           </div>
+        </div>
+      </dialog>
+      <dialog class="qdlg cbdlg" id="cbDlg" aria-labelledby="cbTitle">
+        <div class="quote">
+          <div class="qtop"><span class="cbtag">Visszahívás</span><button class="qclose" id="cbClose" type="button" aria-label="Bezárás"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+          <div class="qbody" id="cbBody">
+            <h3 id="cbTitle" tabindex="-1">Hívjunk vissza?</h3>
+            <p class="qhint">Add meg a számod, és egy munkanapon belül hívunk. Pár perc beszélgetés, semmire nem kötelez.</p>
+            <div class="fields">
+              <label for="cbName">Neved<input id="cbName" type="text" maxlength="80" autocomplete="name"></label>
+              <label for="cbPhone">Telefonszám<input id="cbPhone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="+36 30 123 4567"></label>
+              <label class="hp" aria-hidden="true">Ezt hagyd üresen<input id="cbHp" type="text" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <p class="cblbl" id="cbWhenL">Mikor hívhatunk?</p>
+            <div class="cbwhen" role="radiogroup" aria-labelledby="cbWhenL">
+              <button type="button" class="opt" role="radio" aria-checked="false" data-v="Délelőtt">Délelőtt</button>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-v="Délután">Délután</button>
+              <button type="button" class="opt" role="radio" aria-checked="true" data-v="Mindegy">Mindegy</button>
+            </div>
+            <p class="qhint cbnote">A számodat csak a visszahíváshoz használjuk. Részletek az <a href="adatkezeles.html" target="_blank" rel="noopener">adatkezelési tájékoztatóban</a>.</p>
+          </div>
+          <div class="error qerr" id="cbErr" role="alert"></div>
+          <div class="qfoot"><span></span><button class="btn btn-primary" id="cbSend" type="button">Kérem a visszahívást</button></div>
         </div>
       </dialog>
     </div>
@@ -1593,6 +1632,72 @@ html.q-lock, html.q-lock body { overflow: hidden; }
   el('qClose').addEventListener('click', qCloseDlg);
   dlg.addEventListener('cancel', function (e) { e.preventDefault(); qCloseDlg(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) qCloseDlg(); });
+  // Visszahívás kérése: név + telefonszám + időpont, ugyanazzal a spamvédelemmel, mint a kérdőív
+  var cb = el('cbDlg'), cbPushed = false, cbT0 = 0, cbY = 0, cbDone = false, cbWhen = 'Mindegy';
+  function cbOpen(src) {
+    if (cb.open) return;
+    st('visszahivas-megnyitas', 'Megnyitotta a visszahívás-kérést');
+    st('visszahivas-forras-' + src, 'Visszahívás megnyitva innen: ' + ({ hero: 'nyitókép', kartya: 'ajánlatkérő kártya' }[src] || src));
+    cbT0 = Date.now(); cbY = window.scrollY;
+    document.documentElement.classList.add('q-lock');
+    cb.classList.remove('closing'); cb.showModal();
+    el(cbDone ? 'cbSend' : 'cbName').focus({ preventScroll: true });
+    try { history.pushState({ cbdlg: 1 }, ''); cbPushed = true; } catch (e) {}
+  }
+  function cbShut() {
+    if (!cb.open) return;
+    if (!cbDone) st('visszahivas-bezarva', 'Bezárta a visszahívás-kérést elküldés nélkül');
+    var done = function () { cb.classList.remove('closing'); cb.close(); document.documentElement.classList.remove('q-lock'); window.scrollTo({ top: cbY, behavior: 'instant' }); };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+    cb.classList.add('closing'); setTimeout(done, 200);
+  }
+  function cbCloseDlg() { if (cbPushed) { cbPushed = false; history.back(); } else cbShut(); }
+  window.addEventListener('popstate', function () { cbPushed = false; cbShut(); });
+  el('cbClose').addEventListener('click', cbCloseDlg);
+  cb.addEventListener('cancel', function (e) { e.preventDefault(); cbCloseDlg(); });
+  cb.addEventListener('click', function (e) { if (e.target === cb) cbCloseDlg(); });
+  document.querySelectorAll('[data-callback]').forEach(function (b) { b.addEventListener('click', function () { cbOpen(b.getAttribute('data-callback')); }); });
+  cb.querySelectorAll('.cbwhen .opt').forEach(function (b) {
+    b.addEventListener('click', function () {
+      cbWhen = b.getAttribute('data-v');
+      cb.querySelectorAll('.cbwhen .opt').forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+    });
+  });
+  function cbErr(m) { el('cbErr').textContent = m; }
+  function cbOk(name) {
+    cbDone = true;
+    el('cbBody').innerHTML = '<div class="cbok"><div class="tick"></div><h3 id="cbTitle" tabindex="-1">Köszönjük' + (name ? ', ' + escH(name.split(/\s+/).pop()) : '') + '!</h3><p class="qhint" style="margin-top:6px">Egy munkanapon belül hívunk' + (cbWhen !== 'Mindegy' ? ', lehetőleg ' + cbWhen.toLowerCase() : '') + '.</p></div>';
+    el('cbErr').textContent = '';
+    el('cbSend').textContent = 'Bezárás';
+    el('cbSend').disabled = false;
+  }
+  el('cbSend').addEventListener('click', function () {
+    if (cbDone) { cbCloseDlg(); return; }
+    var name = el('cbName').value.trim(), phone = el('cbPhone').value.trim(), hp = el('cbHp').value;
+    if (name.length < 2) { cbErr('Írd be a neved, hogy tudjuk, kit keresünk.'); el('cbName').focus(); return; }
+    if (phone.replace(/\D/g, '').length < 8) { cbErr('Ellenőrizd a telefonszámot.'); el('cbPhone').focus(); return; }
+    cbErr('');
+    if (hp || Date.now() - cbT0 < 3000) { cbOk(name); return; }
+    var last = 0; try { last = +localStorage.getItem('beallit_cb_sent') || 0; } catch (e) {}
+    if (Date.now() - last < 2 * 60 * 1000) { cbErr('Az előző kérésed épp most ment el, hamarosan hívunk.'); return; }
+    var text = 'Visszahívást kér\n\nNév: ' + name + '\nTelefon: ' + phone + '\nMikor: ' + cbWhen;
+    if (!FORM_ENDPOINT) { cbErr('A küldés most nem érhető el. Hívj minket: +36 30 190 9700'); return; }
+    el('cbSend').disabled = true; el('cbSend').textContent = 'Küldés…';
+    fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ access_key: WEB3FORMS_KEY, from_name: 'BeállIT visszahívás', subject: 'Visszahívást kér: ' + name + ' (' + cbWhen.toLowerCase() + ')', name: name, phone: phone, message: text, botcheck: '' }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || r.status); }); })
+      .then(function () {
+        st('visszahivas-elkuldve', 'Visszahívást kért');
+        try { localStorage.setItem('beallit_cb_sent', String(Date.now())); } catch (e) {}
+        cbOk(name);
+      })
+      .catch(function () {
+        st('visszahivas-kuldesi-hiba', 'Nem sikerült elküldeni a visszahívás-kérést');
+        el('cbSend').disabled = false; el('cbSend').textContent = 'Kérem a visszahívást';
+        cbErr('Nem sikerült elküldeni. Hívj minket közvetlenül: +36 30 190 9700');
+      });
+  });
+
   // Minden „Kérj ajánlatot” link egyből a kérdőívet nyitja
   document.querySelectorAll('a[href="#ajanlat"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
