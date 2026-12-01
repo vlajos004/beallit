@@ -39,6 +39,15 @@
 
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
   ready(function () {
+    // Visszajelzés a #nostat / #stat bekapcsolásáról
+    if (location.hash === '#nostat' || location.hash === '#stat') {
+      var n = document.createElement('div');
+      n.textContent = location.hash === '#nostat' ? 'A mérés kikapcsolva ezen a böngészőn. A látogatásaid nem kerülnek a statisztikába.' : 'A mérés újra bekapcsolva ezen a böngészőn.';
+      n.setAttribute('role', 'status');
+      n.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:480px;margin:0 auto;padding:14px 18px;border-radius:14px;background:#0E1A2B;color:#fff;font:600 15px/1.4 system-ui,sans-serif;box-shadow:0 20px 40px -10px rgba(0,0,0,.5)';
+      document.body.appendChild(n);
+      setTimeout(function () { n.remove(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }, 5000);
+    }
     // Kattintások: elérhetőségek és kimenő linkek
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
