@@ -753,7 +753,7 @@ ABOUT = """<section class="about" id="rolunk" aria-labelledby="about-title"><div
   <div class="about-text">
     <p>Varga Lajos vagyok, a BeállIT-ot egyedül viszem. Gazdaságinformatikát tanulok, és mindig az érdekelt jobban, mit hoz egy rendszer a vállalkozásnak, mint az, hogy milyen technika van mögötte.</p>
     <p>Ezért kérdésekkel kezdem: mivel foglalkozol, kik az ügyfeleid, és hol megy el a legtöbb időd. Csak ezután javaslok weboldalt, foglalót vagy webáruházat, és akkorát, amekkora a munkádhoz tényleg kell.</p>
-    <p>Az oldalt én építem, és átadás után is én tartom karban. Ha elakadsz, vagy valami nem működik, engem hívsz: ugyanaz válaszol, aki az oldalt készítette.</p>
+    <p>Az oldalt én építem, és átadás után is én tartom karban. Ha kérdésed van, vagy valami nem működik, közvetlenül nekem szólsz. Ismerem az oldaladat, így semmit nem kell elölről elmagyaráznod.</p>
     <p class="about-sign">Varga Lajos<span>BeállIT</span></p>
   </div>
 </div></section>
