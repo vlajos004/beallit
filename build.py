@@ -801,13 +801,11 @@ FAQ_BY_Q = {q: a for _, items in FAQ for q, a in items}
 
 def faq_html(groups, title="Gyakori kérdések", side="Ár, határidő, üzemeltetés és minden, ami még eszedbe juthat.", fold=False):
     body = ""
-    first = True
     for g, items in groups:
         if g:
             body += f"    <h3>{g}</h3>\n"
         for q, a in items:
-            body += f"    <details{' open' if first else ''}><summary>{q}</summary><p>{a}</p></details>\n"
-            first = False
+            body += f"    <details><summary>{q}</summary><p>{a}</p></details>\n"
     if fold:
         return f"""<section class="faq" id="gyik" aria-labelledby="faq-title"><div class="wrap">
   <div class="faq-box open" id="faq-box">
