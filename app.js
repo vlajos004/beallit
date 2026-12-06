@@ -356,14 +356,18 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        (e.target.matches('.path') ? e.target.querySelectorAll('li') : [e.target]).forEach(function (n) { n.classList.add('in'); });
+        e.target.classList.add('in');
         io.unobserve(e.target);
       });
     }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
     rv.forEach(function (n) { n.classList.add('rv'); io.observe(n); });
     // gépen a négy lépés egy sorban van: együtt indulnak, sorban késleltetve (különben alulról görgetve a magasabb lépés indulna előbb); mobilon lépésenként
     var path = document.querySelector('.path');
-    if (path) (matchMedia('(min-width: 1000px)').matches ? [path] : path.querySelectorAll('li')).forEach(function (n) { io.observe(n); });
+    if (path && matchMedia('(min-width: 1000px)').matches) {
+      // csak akkor induljon, ha a sor nagy része már látszik, hogy a látogató a teljes rajzolást lássa
+      var pio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { path.querySelectorAll('li').forEach(function (n) { n.classList.add('in'); }); pio.disconnect(); } }, { threshold: 0.6 });
+      pio.observe(path);
+    } else if (path) path.querySelectorAll('li').forEach(function (n) { io.observe(n); });
   }
 
   // Görgetésjelző csík, fejléc-árnyék és az aktív menüpont (az élő oldalról)
