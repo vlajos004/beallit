@@ -173,7 +173,7 @@ color:var(--muted);border:1.5px dashed var(--line-strong);border-radius:var(--r-
 .path h3{font-family:'Manrope',sans-serif;font-size:20px;font-weight:700;line-height:1.3;letter-spacing:0;margin:0 0 8px}
 .path p{margin:0;font-size:16px;color:var(--muted)}
 
-.ask{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:128px 0}
+.ask{background:var(--soft);padding:128px 0}
 .ask-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:start}
 .ask-main{grid-column:1/span 6}
 .ask-lead{margin:0 0 24px}
@@ -520,12 +520,12 @@ color:var(--ink);font:700 16px/1.3 'Manrope',sans-serif;text-align:left;cursor:p
 .contact-head p{color:oklch(81% .03 262);margin:12px 0 0}
 .contact-list{display:grid;gap:14px}
 .contact-list a,.contact-list .c-area{position:relative;display:grid;color:var(--surface);text-decoration:none;background:rgba(255,255,255,.07);border-radius:12px;padding:14px 18px}
-.contact-list small{color:#8E9AB2;font-size:14px}
+.contact-list small{color:var(--muted);font-size:14px}
 .contact-list b{font-size:18px}
 .contact-list a{padding-right:44px;isolation:isolate;transition:transform .3s cubic-bezier(.2,.8,.2,1),background 0s,border-radius .3s}
 .contact-list a,.contact-list a::before{corner-shape:round}
-.contact-list a::after{content:"→";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:#8E9AB2;transition:transform .2s,color .2s}
-.contact-list a:hover{background:transparent;border-radius:12px 22px 12px 22px;transform:translateX(6px);transition:transform .3s cubic-bezier(.2,.8,.2,1),background 0s .45s,border-radius .3s}
+.contact-list a::after{content:"→";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--muted);transition:transform .2s,color .2s}
+.contact-list a:hover{color:#fff;background:transparent;border-radius:12px 22px 12px 22px;transform:translateX(6px);transition:transform .3s cubic-bezier(.2,.8,.2,1),background 0s .45s,border-radius .3s}
 .contact-list a:hover::after{transform:translate(4px,-50%);color:#fff}
 .contact-list a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .contact-list .c-mail{--g:linear-gradient(100deg,#1B37C9 0%,#2346E8 45%,#6C8BFF 100%);--fx1:#6C8BFF;--fx2:#FFC531}
@@ -576,7 +576,7 @@ color:var(--ink);font:700 16px/1.3 'Manrope',sans-serif;text-align:left;cursor:p
 .contact{background:none;color:var(--ink);padding:0}
 .contact h3{color:var(--ink)}
 .contact-head p{color:var(--muted)}
-.contact-list a,.contact-list .c-area{background:var(--ink)}
+.contact-list a,.contact-list .c-area{background:var(--surface);color:var(--ink)}
 .ask-grid .contact{padding:0}
 .contact-list .c-area{--g:linear-gradient(100deg,#4285F4 0%,#4285F4 58%,#EA4335 66%,#EA4335 76%,#FBBC05 82%,#FBBC05 89%,#34A853 95%);--fx1:#EA4335;--fx2:#FBBC05}
 html{scroll-padding-top:88px}
