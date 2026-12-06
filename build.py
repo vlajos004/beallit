@@ -212,7 +212,6 @@ border-bottom:2px solid var(--ink);transform:translateY(-3px) rotate(45deg);tran
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .foot-bottom .copy{margin:0}
 .foot-bottom a{color:var(--ink)}
-@media (max-width:380px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
 .foot li+li{margin-top:8px}
 .copy{margin:48px 0 0;font-size:14px;color:var(--muted)}
 
@@ -585,6 +584,7 @@ html{scroll-padding-top:88px}
 @media (prefers-reduced-motion:reduce){.top{animation:none}.progress{display:none}}
 .top .btn .sm{display:none}
 @media (max-width:860px){.top .btn .sm{display:inline}}
+@media (max-width:380px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
 .faq-more{margin:32px 0 0;color:var(--muted)}
 .bstep-num,.faq-toggle>i,.bdone .bcheck{corner-shape:round}
 .faq-more a{color:var(--ink);font-weight:700}
