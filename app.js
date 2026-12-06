@@ -352,11 +352,18 @@
   // ===== Görgetésre induló animációk (az élő oldalról): szakaszok, folyamat vonallal és nyilakkal =====
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('anim');
-    var rv = document.querySelectorAll('.offer-row, .case, .about-grid, .contact, .path li');
+    var rv = document.querySelectorAll('.offer-row, .case, .about-grid, .contact');
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        (e.target.matches('.path') ? e.target.querySelectorAll('li') : [e.target]).forEach(function (n) { n.classList.add('in'); });
+        io.unobserve(e.target);
+      });
     }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
-    rv.forEach(function (n) { if (!n.closest('.path')) n.classList.add('rv'); io.observe(n); });
+    rv.forEach(function (n) { n.classList.add('rv'); io.observe(n); });
+    // gépen a négy lépés egy sorban van: együtt indulnak, sorban késleltetve (különben alulról görgetve a magasabb lépés indulna előbb); mobilon lépésenként
+    var path = document.querySelector('.path');
+    if (path) (matchMedia('(min-width: 1000px)').matches ? [path] : path.querySelectorAll('li')).forEach(function (n) { io.observe(n); });
   }
 
   // Görgetésjelző csík, fejléc-árnyék és az aktív menüpont (az élő oldalról)
