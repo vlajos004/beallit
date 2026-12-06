@@ -514,17 +514,18 @@ color:var(--ink);font:700 16px/1.3 'Manrope',sans-serif;text-align:left;cursor:p
 .contact-list a,.contact-list .c-area{position:relative;display:grid;color:var(--surface);text-decoration:none;background:rgba(255,255,255,.07);border-radius:12px;padding:14px 18px}
 .contact-list small{color:var(--muted);font-size:14px}
 .contact-list b{font-size:18px}
-.contact-list a{padding-right:44px;isolation:isolate;transition:transform .3s cubic-bezier(.2,.8,.2,1),background 0s,border-radius .3s}
+.contact-list a{padding-right:44px;isolation:isolate;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-radius .3s,color .3s}
 .contact-list a,.contact-list a::before{corner-shape:round}
 .contact-list a::after{content:"→";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--muted);transition:transform .2s,color .2s}
-.contact-list a:hover{color:#fff;background:transparent;border-radius:12px 22px 12px 22px;transform:translateX(6px);transition:transform .3s cubic-bezier(.2,.8,.2,1),background 0s .45s,border-radius .3s}
+.contact-list a:hover{color:#fff;border-radius:12px 22px 12px 22px;transform:translateX(6px)}
 .contact-list a:hover::after{transform:translate(4px,-50%);color:#fff}
 .contact-list a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .contact-list .c-mail{--g:linear-gradient(100deg,#1B37C9 0%,#2346E8 45%,#6C8BFF 100%);--fx1:#6C8BFF;--fx2:#FFC531}
 .contact-list .c-ig{--g:linear-gradient(100deg,#FEDA75 0%,#FA7E1E 25%,#D62976 55%,#962FBF 80%,#4F5BD5 100%);--fx1:#D62976;--fx2:#FEDA75}
 .contact-list .c-tel{--g:linear-gradient(100deg,#0F9D58 0%,#22C55E 50%,#0EA5A4 100%);--fx1:#22C55E;--fx2:#B7F7CF}
-.contact-list a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:12px 22px 12px 22px;background:var(--g);opacity:0;clip-path:inset(0 100% 0 0 round 12px);transition:clip-path .45s cubic-bezier(.2,.8,.2,1),opacity .2s}
-.contact-list a:hover::before{opacity:1;clip-path:inset(0 0 0 0 round 12px 22px 12px 22px)}
+.contact-list a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--g);opacity:0;transition:opacity .3s ease}
+.contact-list a:hover::before{opacity:1}
+.contact-list small{transition:color .3s}
 .contact-list a:hover small{color:rgba(255,255,255,.9)}
 .contact-list a:hover b,.contact-list a:hover small{text-shadow:0 1px 3px rgba(0,0,0,.35)}
 .contact-list .fx{position:absolute;inset:0;pointer-events:none}
