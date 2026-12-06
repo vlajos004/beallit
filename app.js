@@ -28,15 +28,38 @@
   });
   function note(id) { var n = el(id); if (n) { n.hidden = false; st('demo-vege-' + id, 'Minta végigpróbálva: ' + id, true); } }
 
-  // Webáruház
-  var cartN = 1, cartSum = 4490;
-  document.querySelectorAll('.shop button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      cartN++; cartSum += +b.getAttribute('data-price');
-      el('cart-n').textContent = cartN + ' termék'; el('cart-sum').textContent = ft(cartSum);
+  // Webáruház: kosár darabszámmal, csökkentéssel és törléssel
+  var shop = el('p-shop');
+  if (shop) {
+    var items = [].map.call(shop.querySelectorAll('.shop li'), function (li, i) { return { id: i, name: li.getAttribute('data-name'), price: +li.getAttribute('data-price') }; });
+    var cart = { 0: 1 };
+    var drawCart = function () {
+      var n = 0, sum = 0, html = '';
+      items.forEach(function (p) {
+        var q = cart[p.id] || 0; if (!q) return;
+        n += q; sum += q * p.price;
+        html += '<li><span class="cn">' + escH(p.name) + '</span>' +
+          '<span class="qty"><button type="button" data-id="' + p.id + '" data-d="-1" aria-label="Eggyel kevesebb: ' + escH(p.name) + '">−</button>' +
+          '<span>' + q + '</span><button type="button" data-id="' + p.id + '" data-d="1" aria-label="Eggyel több: ' + escH(p.name) + '">+</button></span>' +
+          '<span class="cp">' + ft(q * p.price) + '</span>' +
+          '<button type="button" class="del" data-id="' + p.id + '" data-d="0" aria-label="Törlés a kosárból: ' + escH(p.name) + '">×</button></li>';
+      });
+      el('cart-l').innerHTML = html;
+      el('cart-n').textContent = n ? 'Kosár: ' + n + ' termék' : 'A kosár üres';
+      el('cart-sum').textContent = n ? ft(sum) : '';
+      el('shop-go').disabled = !n;
+    };
+    shop.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-id]'); if (!b) return;
+      var id = +b.getAttribute('data-id'), d = b.getAttribute('data-d');
+      cart[id] = d === null ? (cart[id] || 0) + 1 : d === '0' ? 0 : Math.max(0, (cart[id] || 0) + +d);
+      drawCart();
+      // a kosár újrarajzolásakor a megnyomott gomb eltűnik: a fókusz ugyanarra a gombra, vagy a termék gombjára kerül
+      if (!b.isConnected) (shop.querySelector('#cart-l [data-id="' + id + '"][data-d="' + d + '"]') || shop.querySelector('.shop [data-id="' + id + '"]')).focus();
     });
-  });
-  if (el('shop-go')) el('shop-go').addEventListener('click', function () { note('shop-note'); });
+    drawCart();
+    el('shop-go').addEventListener('click', function () { note('shop-note'); });
+  }
 
   // Kalkulátor
   var calc = el('calc-f');
@@ -48,51 +71,305 @@
     el('calc-go').addEventListener('click', function () { note('calc-note'); });
   }
 
-  // Foglaló: szolgáltatás → nap → időpont → név → kész. Kitalált adatokkal, semmit nem küld el.
-  var bk = el('bk-body');
-  if (bk) {
-    var steps = [].slice.call(document.querySelectorAll('#p-book .steps li'));
-    var DAYS = ['vasárnap', 'hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat'];
-    var MON = ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'];
-    var TIMES = ['9:00', '10:00', '11:30', '13:00', '14:30', '16:00'];
-    var pickSvc = bk.querySelector('[aria-pressed=true] .n').firstChild.textContent, pickDay = '', pickTime = '';
-    var go = el('bk-go'), startHTML = bk.innerHTML;
-    function step(k) { steps.forEach(function (s, i) { if (i === k) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current'); }); }
-    function chips(list, cb) {
-      bk.innerHTML = '<div class="chips-d">' + list.map(function (x) { return '<button type="button" class="slot-b" aria-pressed="false">' + escH(x) + '</button>'; }).join('') + '</div>';
-      bk.querySelectorAll('.slot-b').forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', 'true'); setTimeout(function () { cb(b.textContent); }, 180); }); });
-      bk.querySelector('.slot-b').focus({ preventScroll: true });
+  // Foglaló (az élő oldalról átemelve): szolgáltatás → nap → időpont → adatok. Kitalált adatokkal, semmit nem küld el.
+  if (el('booking')) (function () {
+  var SERVICES = [
+    { id: 'noi', name: 'Női hajvágás', min: 60, price: 9500 },
+    { id: 'ferfi', name: 'Férfi hajvágás', min: 30, price: 5500 },
+    { id: 'festes', name: 'Festés', min: 120, price: 18000 },
+    { id: 'szakall', name: 'Szakálligazítás', min: 30, price: 3500 }
+  ];
+  var DAY_NAMES = ['vas', 'hét', 'kedd', 'sze', 'csüt', 'pén', 'szo'];
+  var MONTHS = ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'];
+  var state = { service: null, day: null, slot: null };
+  var fmt = { format: function (n) { return ft(n).slice(0, -3); } }; // ezres tagolás, mint az oldal többi áránál
+
+
+  function nextDays() {
+    var out = [], d = new Date();
+    d.setHours(0, 0, 0, 0);
+    while (out.length < 6) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() !== 0) out.push(new Date(d));
     }
-    function days() {
-      var out = [], d = new Date();
-      while (out.length < 6) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) out.push(DAYS[d.getDay()] + ', ' + MON[d.getMonth()] + '\u00a0' + d.getDate() + '.'); }
-      return out;
+    return out;
+  }
+  var DAYS = nextDays();
+
+  // Álvéletlen "foglalt" időpontok, naponta mindig ugyanazok
+  // Kitalált foglalások: naponta mindig ugyanazok; többnyire 30 percesek, néhány 1 órás, ritkán 2 órás
+  function busyFor(day, n) {
+    var s = (day.getFullYear() * 372 + day.getMonth() * 31 + day.getDate()) % 233280;
+    function rnd() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
+    rnd(); rnd(); rnd();
+    var busy = [], i = 0;
+    for (var j = 0; j < n; j++) busy.push(false);
+    while (i < n) {
+      if (rnd() < 0.22) {
+        var r = rnd(), len = r < 0.55 ? 1 : (r < 0.87 ? 2 : 4);
+        for (var k = i; k < Math.min(n, i + len); k++) busy[k] = true;
+        i += len;
+      } else i++;
     }
-    function toDay() { step(1); go.hidden = true; chips(days(), function (v) { pickDay = v; toTime(); }); }
-    function toTime() { step(2); chips(TIMES, function (v) { pickTime = v; toName(); }); }
-    function toName() {
-      step(3);
-      bk.innerHTML = '<label class="bk-l" for="bk-name">Neved</label><input id="bk-name" autocomplete="off" maxlength="60" placeholder="Pl. Kiss Anna">';
-      go.textContent = 'Foglalás'; go.hidden = false; el('bk-name').focus({ preventScroll: true });
+    return busy;
+  }
+  // Egy kezdési időpont csak akkor választható, ha a szolgáltatás TELJES ideje alatt minden félórás sáv szabad
+  function slotsFor(day) {
+    var out = [], start = 9 * 60, end = (day.getDay() === 6 ? 14 : 18) * 60;
+    var len = Math.ceil((state.service ? state.service.min : 30) / 30);
+    var n = (end - start) / 30, busy = busyFor(day, n);
+    for (var i = 0; i + len <= n; i++) {
+      var m = start + i * 30, hh = Math.floor(m / 60), mm = m % 60, free = true;
+      for (var k = i; k < i + len; k++) if (busy[k]) free = false;
+      out.push({ label: hh + ':' + (mm === 0 ? '00' : '30'), taken: !free });
     }
-    function done() {
-      var n = el('bk-name').value.trim();
-      bk.innerHTML = '<p class="demo-done"><strong>' + (n ? escH(n.split(/\s+/).pop()) + ', várunk!' : 'Várunk!') + '</strong><br>' + escH(pickSvc) + ': ' + escH(pickDay) + ', ' + escH(pickTime) + '</p>' +
-        '<p class="demo-note">Ez csak minta: időpontot nem foglaltál, és adatot sem küldtünk el. <a href="#ajanlat">Ilyen foglalót szeretnék</a></p>';
-      go.textContent = 'Újrakezdem'; go.dataset.reset = '1';
-      st('demo-vege-foglalo', 'Minta végigpróbálva: foglaló', true);
-    }
-    bk.addEventListener('click', function (e) {
-      var b = e.target.closest('.svc button');
-      if (!b) return;
-      bk.querySelectorAll('.svc button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      pickSvc = b.querySelector('.n').firstChild.textContent;
+    return out;
+  }
+
+  function optButton(html, pressed, onClick, disabled) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'bopt';
+    b.innerHTML = html;
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    if (disabled) b.disabled = true;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function dayLabel(d) { return DAY_NAMES[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate() + '.'; }
+
+  function render(animSlots) {
+    var s = el('services'); s.innerHTML = '';
+    SERVICES.forEach(function (sv) {
+      s.appendChild(optButton(sv.name + '<small>' + sv.min + ' perc · ' + fmt.format(sv.price) + ' Ft</small>',
+        state.service === sv, function () { state.service = sv; state.slot = null; state.last = 'service'; state.pinFrom = 'service'; state.open = state.day ? 'slot' : 'day'; render(true); }));
     });
-    go.addEventListener('click', function () {
-      if (go.dataset.reset) { delete go.dataset.reset; bk.innerHTML = startHTML; go.textContent = 'Próbáld ki a foglalót'; step(0); return; }
-      if (el('bk-name')) done(); else toDay();
+    var d = el('days'); d.innerHTML = '';
+    DAYS.forEach(function (day) {
+      d.appendChild(optButton(DAY_NAMES[day.getDay()] + '<small>' + MONTHS[day.getMonth()] + ' ' + day.getDate() + '.</small>',
+        state.day && state.day.getTime() === day.getTime(), function () { state.day = day; state.slot = null; state.last = 'day'; state.pinFrom = 'day'; state.open = 'slot'; render(true); }));
     });
-    bk.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'bk-name') { e.preventDefault(); done(); } });
+    var sl = el('slots'); sl.innerHTML = '';
+    if (!state.day) {
+      sl.innerHTML = '<span class="bk-summary">Előbb válassz napot.</span>';
+    } else {
+      slotsFor(state.day).forEach(function (t) {
+        sl.appendChild(optButton(t.label, state.slot === t.label, function () { state.slot = t.label; state.last = 'slot'; render(); }, t.taken));
+      });
+      if (!sl.querySelector('.bopt:not(:disabled)')) sl.insertAdjacentHTML('beforeend', '<span class="bk-summary" style="flex-basis:100%">Ezen a napon nincs elég hosszú szabad idősáv ehhez a szolgáltatáshoz. Válassz másik napot.</span>');
+    }
+    var group = { service: s, day: d, slot: sl }[state.last];
+    if (group) {
+      var p = group.querySelector('[aria-pressed="true"]');
+      if (p) { p.classList.add('just'); p.focus({ preventScroll: true }); }
+    }
+    if (animSlots) Array.prototype.forEach.call(sl.querySelectorAll('.bopt'), function (btn, i) { btn.classList.add('enter'); btn.style.setProperty('--i', i); });
+    state.last = null;
+    var sum = el('summary');
+    if (state.service) {
+      sum.innerHTML = '<b>' + state.service.name + '</b>' + (state.day ? ' · ' + dayLabel(state.day) : '') + (state.slot ? ' ' + state.slot : '');
+    } else {
+      sum.textContent = 'Válassz szolgáltatást.';
+    }
+    el('bookBtn').disabled = !(state.service && state.day && state.slot);
+    renderDayline();
+    renderSteps();
+  }
+
+  // Lépésváltáskor az oldal mindig ugyanoda áll be: a demó kártya teteje közvetlenül a menüsor alá.
+  // A kártya teteje a lépések nyílásától/csukódásától nem mozdul, így nincs össze-vissza ugrálás.
+  function toCard() {
+    var head = document.querySelector('header.top').offsetHeight + 12, top = el('booking').getBoundingClientRect().top;
+    var bottom = el('booking').getBoundingClientRect().bottom;
+    if (top >= head - 3 && bottom <= window.innerHeight) return; // a nyitóképen: csak akkor görgetünk, ha a kártya kilóg
+    var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: window.scrollY + top - head, behavior: smooth ? 'smooth' : 'auto' });
+  }
+  // Lépések nyitása/zárása: mindig csak egy van nyitva; a későbbi lépés addig zárolt, amíg az előzőt nem választottad ki
+  var STEP_ORDER = ['service', 'day', 'slot', 'data'], prevOpen = null;
+  function stepState(k) {
+    var locked = k === 'day' ? !state.service : k === 'slot' ? !(state.service && state.day) : k === 'data' ? !state.slot : false;
+    var done = k === 'service' ? !!state.service : k === 'day' ? !!state.day : k === 'slot' ? !!state.slot : false;
+    return { locked: locked, done: done };
+  }
+  function renderSteps() {
+    var ends = state.slot && state.service ? (function () { var p = state.slot.split(':'), m = +p[0] * 60 + +p[1] + Math.ceil(state.service.min / 30) * 30; return state.slot + '–' + Math.floor(m / 60) + ':' + (m % 60 ? '30' : '00'); })() : '';
+    var sums = { service: state.service ? state.service.name + ' · ' + fmt.format(state.service.price) + ' Ft' : '', day: state.day ? dayLabel(state.day) : '', slot: ends, data: '' };
+    var moving = state.open !== prevOpen && prevOpen !== null;
+    state.pinFrom = null;
+    document.querySelectorAll('#bookingForm .bstep').forEach(function (st) {
+      var k = st.getAttribute('data-step'), ss = stepState(k), open = (state.open === k || (k === 'day' && state.open === 'slot')) && !ss.locked; // időpontválasztás közben a nap is nyitva marad
+      st.classList.toggle('open', open); st.classList.toggle('locked', ss.locked); st.classList.toggle('is-done', ss.done);
+      var head = st.querySelector('.bstep-head'); head.setAttribute('aria-expanded', open ? 'true' : 'false'); head.disabled = ss.locked;
+      st.querySelector('.bstep-body').inert = !open;
+      st.querySelector('.bstep-sum').textContent = sums[k];
+    });
+    if (moving) toCard();
+    el('slotNext').hidden = !state.slot;
+    prevOpen = state.open;
+  }
+  document.querySelectorAll('#bookingForm .bstep-head').forEach(function (h) {
+    h.addEventListener('click', function () {
+      var k = h.parentNode.getAttribute('data-step');
+      if (stepState(k).locked) return;
+      var isOpen = state.open === k || (k === 'day' && state.open === 'slot');
+      state.open = isOpen ? null : k;
+      state.pinFrom = k; // a megnyomott fejléc marad egy helyben
+      renderSteps();
+    });
+  });
+  el('slotNext').addEventListener('click', function () { state.pinFrom = 'day'; state.open = 'data'; renderSteps(); });
+
+  // Napi idővonal + csúszka: a foglalt sávok és a választott időpont egy csíkban, órákra bontva.
+  // A csíkot csak nap- vagy szolgáltatásváltáskor építjük újra, húzás közben csak a kék blokk mozog.
+  function hm(m) { return Math.floor(m / 60) + ':' + (m % 60 ? '30' : '00'); }
+  var DL = { key: '', n: 0, start: 9 * 60 }, dragging = false;
+  function renderDayline() {
+    var dl = el('dayline');
+    if (!state.day) { dl.hidden = true; DL.key = ''; return; }
+    dl.hidden = false;
+    var start = 9 * 60, end = (state.day.getDay() === 6 ? 14 : 18) * 60, n = (end - start) / 30;
+    var key = state.day.getTime() + '|' + (state.service ? state.service.id : '');
+    if (key !== DL.key) {
+      DL.key = key; DL.n = n;
+      var busy = busyFor(state.day, n), parts = [], blocks = '';
+      for (var i = 0; i < n;) {
+        if (!busy[i]) { i++; continue; }
+        var j = i; while (j < n && busy[j]) j++;
+        var span = hm(start + i * 30) + '–' + hm(start + j * 30);
+        parts.push(span);
+        blocks += '<i class="dl-busy" style="left:' + (i / n * 100) + '%;width:' + ((j - i) / n * 100) + '%"></i>';
+        i = j;
+      }
+      var hours = '';
+      for (var h = 0; h <= n; h += 2) hours += '<span style="left:' + (h / n * 100) + '%">' + (9 + h / 2) + '</span>';
+      dl.innerHTML = '<div class="dl-read" aria-live="polite"><strong id="dlTime"></strong><small id="dlHint"></small></div>' +
+        '<div class="dl-track" id="dlTrack" title="Húzd a kék csúszkát, vagy koppints egy szabad helyre" aria-label="Napi beosztás ' + (end / 60) + ' óráig. Foglalt: ' + (parts.length ? parts.join(', ') : 'semmi') + '.">' + blocks +
+        '<span class="dl-pick" id="dlPick" hidden></span></div>' +
+        '<div class="dl-hours" aria-hidden="true">' + hours + '</div>' +
+        '<div class="dl-legend" aria-hidden="true"><span><i style="background:var(--signal)"></i>Foglalt</span><span><i style="background:#D3D9E2"></i>Szabad</span><span><i style="background:var(--accent)"></i>A te időpontod</span></div>';
+    }
+    updatePick();
+  }
+  function updatePick() {
+    var pick = el('dlPick'), t = el('dlTime'), hint = el('dlHint');
+    if (!pick) return;
+    var n = DL.n, start = DL.start;
+    if (state.slot && state.service) {
+      var p = state.slot.split(':'), si = (+p[0] * 60 + +p[1] - start) / 30, len = Math.ceil(state.service.min / 30);
+      pick.hidden = false;
+      pick.style.left = (si / n * 100) + '%';
+      pick.style.width = (len / n * 100) + '%';
+      t.className = ''; t.textContent = state.slot + '–' + hm(start + (si + len) * 30);
+      hint.textContent = dragging ? 'Engedd el a foglaláshoz' : 'Húzd a csúszkát, vagy válassz lent';
+    } else {
+      pick.hidden = true;
+      t.className = 'empty'; t.textContent = state.service ? 'Válassz időpontot' : 'Válassz szolgáltatást';
+      hint.textContent = state.service ? 'Koppints a csíkra, vagy válassz lent' : '';
+    }
+  }
+  // A ujj/egér helyéhez legközelebbi olyan kezdés, ahol a teljes szolgáltatás elfér
+  function slotAt(clientX) {
+    var tr = el('dlTrack'); if (!tr || !state.day || !state.service) return null;
+    var r = tr.getBoundingClientRect(), len = Math.ceil(state.service.min / 30);
+    var want = (clientX - r.left) / r.width * DL.n - len / 2;
+    var best = null, bd = Infinity;
+    slotsFor(state.day).forEach(function (s, i) {
+      if (s.taken) return;
+      var d = Math.abs(i - want);
+      if (d < bd) { bd = d; best = s; }
+    });
+    return best;
+  }
+  function moveTo(clientX) {
+    var s = slotAt(clientX);
+    if (s && s.label !== state.slot) {
+      state.slot = s.label;
+      updatePick();
+      var sum = el('summary');
+      sum.innerHTML = '<b>' + state.service.name + '</b> · ' + dayLabel(state.day) + ' ' + state.slot;
+      el('bookBtn').disabled = false;
+      if (navigator.vibrate) { try { navigator.vibrate(6); } catch (e) {} }
+    }
+  }
+  var dlEl = el('dayline');
+  dlEl.addEventListener('pointerdown', function (e) {
+    var tr = e.target.closest ? e.target.closest('.dl-track') : null;
+    if (!tr || !state.service) return;
+    dragging = true;
+    tr.classList.add('dragging');
+    try { tr.setPointerCapture(e.pointerId); } catch (err) {}
+    moveTo(e.clientX);
+  });
+  dlEl.addEventListener('pointermove', function (e) { if (dragging) moveTo(e.clientX); });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    var tr = el('dlTrack'); if (tr) tr.classList.remove('dragging');
+    render();
+  }
+  dlEl.addEventListener('pointerup', endDrag);
+  dlEl.addEventListener('pointercancel', endDrag);
+  dlEl.addEventListener('lostpointercapture', endDrag);
+
+  function shake() { var e = el('bErr'); e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); }
+
+  el('bookBtn').addEventListener('click', function () {
+    var name = el('bName').value.trim(), email = el('bEmail').value.trim();
+    if (!name) { el('bErr').textContent = 'Add meg a neved, hogy tudjuk, kit várunk.'; el('bName').focus(); shake(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { el('bErr').textContent = 'Az e-mail cím nem tűnik helyesnek. Ide küldenénk a visszaigazolást.'; el('bEmail').focus(); shake(); return; }
+    el('bErr').textContent = '';
+    el('ticket').innerHTML = '<b>' + state.service.name + '</b>' +
+      '<span>' + dayLabel(state.day) + ' ' + state.slot + ' · ' + state.service.min + ' perc</span>' +
+      '<span>' + fmt.format(state.service.price) + ' Ft, fizetés a helyszínen</span>' +
+      '<span style="color:var(--muted)">' + escH(name) + ', ' + escH(email) + '</span>';
+    el('bookingForm').hidden = true;
+    el('bookingDone').hidden = false;
+    st('demo-vege-foglalo', 'Minta végigpróbálva: foglaló', true);
+    showBooking();
+  });
+
+  // A visszaigazolás sokkal rövidebb, mint az űrlap: ha a kártya teteje kicsúszott a képből,
+  // visszagörgetünk rá, hogy ne a lenti rész (Munkáink) legyen előttünk
+  function showBooking() { toCard(); }
+
+  el('resetBtn').addEventListener('click', function () {
+    state = { service: null, day: null, slot: null, open: 'service' };
+    prevOpen = null;
+    el('bName').value = ''; el('bEmail').value = '';
+    el('bookingDone').hidden = true;
+    el('bookingForm').hidden = false;
+    render();
+    showBooking();
+  });
+
+  // Kiinduló állapot: csak az első lépés (szolgáltatás) van nyitva
+  state.open = 'service';
+  render();
+  })();
+
+  // ===== Görgetésre induló animációk (az élő oldalról): szakaszok, folyamat vonallal és nyilakkal =====
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('anim');
+    var rv = document.querySelectorAll('.offer-row, .case, .about-grid, .contact, .path li');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function (n) { if (!n.closest('.path')) n.classList.add('rv'); io.observe(n); });
+  }
+
+  // díszítő elemek a kapcsolat-dobozok hover-effektjéhez
+  document.querySelectorAll('.contact-list a').forEach(function (a) { var fx = document.createElement('span'); fx.className = 'fx'; fx.setAttribute('aria-hidden', 'true'); fx.innerHTML = '<i></i><i></i><i></i><i></i>'; a.appendChild(fx); });
+
+  // GYIK: a blokk lenyitható; menüből vagy linkről érkezve rögtön kinyílik
+  var faqBox = el('faq-box');
+  if (faqBox) {
+    var faqTog = faqBox.querySelector('.faq-toggle'), faqPanel = el('faq-panel');
+    var faqSet = function (open) { faqBox.classList.toggle('open', open); faqTog.setAttribute('aria-expanded', open); faqPanel.inert = !open; };
+    faqTog.addEventListener('click', function () { var o = !faqBox.classList.contains('open'); faqSet(o); st('gyik-blokk', 'GYIK ' + (o ? 'kinyitva' : 'becsukva'), true); });
+    document.querySelectorAll('a[href$="#gyik"]').forEach(function (a) { a.addEventListener('click', function () { faqSet(true); }); });
+    faqSet(location.hash === '#gyik'); // szkript nélkül nyitva marad, így is olvasható
   }
 
   // ===== Ajánlatkérő =====

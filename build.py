@@ -87,19 +87,6 @@ mark{background:var(--signal);color:var(--ink);font-weight:700;padding:2px 8px;b
 .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .salon{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px}
 .tag{font-size:14px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 8px;border-radius:var(--r-xs)}
-.steps{display:flex;flex-wrap:wrap;column-gap:16px;list-style:none;margin:0 0 16px;padding:0;border-bottom:1px solid var(--line);
-font-size:14px;font-weight:700;color:var(--muted)}
-.steps li{padding:8px 0 12px}
-.steps li[aria-current]{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
-.svc{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
-.svc li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;
-border:1px solid var(--line);border-radius:var(--r-s)}
-.svc li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line-strong)}
-.svc li.on{border:2px solid var(--accent);background:var(--soft);padding:11px 15px}
-.svc li.on::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface)}
-.svc .n{font-weight:700}
-.svc .t{display:block;font-size:14px;font-weight:400;color:var(--muted)}
-.svc .p{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .try{display:flex;width:100%;align-items:center;justify-content:center;min-height:48px;border:1.5px solid var(--ink);
 border-radius:var(--r-s);background:none;color:var(--ink);font:700 18px/1.2 'Manrope',sans-serif;cursor:pointer}
 .try:hover{background:var(--ink);color:var(--surface)}
@@ -111,7 +98,6 @@ border-radius:var(--r-s);background:none;color:var(--ink);font:700 18px/1.2 'Man
 .shop .n{font-weight:700}.shop .t{display:block;font-size:14px;font-weight:400;color:var(--muted)}.shop .p{font-weight:700;white-space:nowrap}
 .shop button{width:40px;height:40px;border:1.5px solid var(--ink);border-radius:var(--r-s);background:none;font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
 .shop button:hover{background:var(--ink);color:var(--surface)}
-.cart{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px;font-size:16px;color:var(--muted)}.cart strong{color:var(--ink)}
 .calc fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}
 .calc legend{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 8px;padding:0}
 .seg{display:flex;gap:8px}
@@ -198,14 +184,6 @@ border:1.5px solid var(--line-strong);border-radius:var(--r-s);cursor:pointer}
 .fine{font-size:14px;color:var(--muted);margin:0 0 24px}
 .fine a{color:var(--ink)}
 .callback .btn{width:100%}
-.direct{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;margin-top:96px;align-items:start}
-.direct-head{grid-column:1/span 4}
-.direct-head h3{font-size:24px;margin:0 0 8px}
-.direct-head p{margin:0;font-size:16px;color:var(--muted)}
-.direct dl{grid-column:6/span 7;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin:0}
-.direct dt{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 4px}
-.direct dd{margin:0;font-weight:700}
-.direct a{text-underline-offset:4px;white-space:nowrap}
 
 .faq{padding:128px 0}
 .faq-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:start}
@@ -243,7 +221,7 @@ h3{font-size:25px}
 .hero{padding:32px 0 96px}
 .services,.work,.how,.ask,.faq{padding:96px 0}
 /* egy hasáb: flex, így a DOM-sorrend számít, a rácsbeli helyek nem */
-.hero .wrap,.sec-head,.offer-row,.bottom,.case,.ask-grid,.direct,.faq-grid,.foot-grid{display:flex;flex-direction:column;align-items:stretch}
+.hero .wrap,.sec-head,.offer-row,.bottom,.case,.ask-grid,.faq-grid,.foot-grid{display:flex;flex-direction:column;align-items:stretch}
 .offer-row .price{text-align:left}
 .hero .demo{margin:0 0 32px}
 /* mobilon a gomb a demó alá jön, hogy az első képernyőn legyen; a bevezető mondat (nincs benne link) utána */
@@ -261,36 +239,19 @@ h3{font-size:25px}
 .path li::before{top:4px;left:-7px}
 .ask-grid{gap:48px}
 .callback{padding:24px}
-.direct{gap:24px;margin-top:64px}
-.direct dl{grid-template-columns:minmax(0,1fr)}
 .faq-side{position:static}
 .foot-grid{gap:16px}
 }
 @media (max-width:600px){
 h1{font-size:39px}
-.svc li:nth-child(n+3),.shop li:nth-child(n+3){display:none}
 .card{padding:16px}
 }
 """
 
 # ===== Kiegészítések a v0 után: minták, kérdőív-ablak, bemutatkozás, aloldalak =====
 CSS += """
-.svc li{display:block;padding:0;border:0}
-.svc li::before{content:none}
-.svc button{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 16px;
-border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer}
-.svc button::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line-strong)}
-.svc button[aria-pressed=true]{border:2px solid var(--accent);background:var(--soft);padding:11px 15px}
-.svc button[aria-pressed=true]::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface)}
-.chips-d{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:0 0 16px}
-.slot-b{min-height:48px;padding:0 8px;border:1.5px solid var(--line-strong);border-radius:var(--r-s);background:var(--surface);color:var(--ink);font:700 15px/1.2 'Manrope',sans-serif;cursor:pointer}
-.slot-b:hover{border-color:var(--ink)}
-.slot-b[aria-pressed=true]{border:2px solid var(--accent);background:var(--soft)}
-.bk-l{display:block;font-weight:700;font-size:16px;margin:0 0 8px}
-#bk-name{display:block;width:100%;min-height:48px;padding:0 16px;margin:0 0 16px;border:1.5px solid var(--line-strong);border-radius:var(--r-s);background:var(--surface);color:var(--ink)}
 .demo-note{margin:0 0 16px;padding:12px 16px;background:var(--soft);border-radius:var(--r-s);font-size:15px}
 .demo-note a{font-weight:700}
-.demo-done{margin:0 0 12px;font-size:16px}
 .sub{grid-column:1/span 6;font-size:24px;line-height:1.4;margin:-8px 0 24px;max-width:30ch}
 .hero .sub+.demo+.lead{font-size:20px}
 [hidden]{display:none!important}
@@ -394,7 +355,6 @@ color:var(--ink);font:700 16px/1.3 'Manrope',sans-serif;text-align:left;cursor:p
 @media (max-width:600px){
 /* az első képernyőn maradjon a gomb: a lépéssor és a térközök mobilon szűkebbek */
 .hero{padding-top:24px}
-#p-book .steps{display:none}
 .tabs,.card-head{margin-bottom:12px}
 .demo figcaption{margin-top:8px}
 .qdlg{width:100%;max-width:100%;margin:auto 0 0;border-radius:var(--r-l) var(--r-l) 0 0}
@@ -402,6 +362,193 @@ color:var(--ink);font:700 16px/1.3 'Manrope',sans-serif;text-align:left;cursor:p
 .fields{grid-template-columns:minmax(0,1fr)}
 .qbody{padding:20px}
 }
+.booking { overflow-anchor: none; }
+.booking-body { padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.bstep, .bstep-body > *, .bstep-inner, .dayline { min-width: 0; }
+.bstep-body { grid-template-columns: minmax(0, 1fr); }
+.bopts { display: flex; flex-wrap: wrap; gap: 8px; }
+.bopt { border: 1.5px solid var(--line-strong); background: var(--surface); border-radius: 10px; padding: 9px 13px; font: 500 0.92rem 'Manrope',sans-serif; color: var(--ink); cursor: pointer; text-align: left; font-variant-numeric: tabular-nums; }
+.bopt small { display: block; color: var(--muted); font-size: 0.78rem; }
+.bopt:hover:not(:disabled) { border-color: var(--accent); }
+.bopt[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
+.bopt:disabled { color: #A3ADBD; text-decoration: line-through; cursor: not-allowed; background: var(--bg); }
+.bfields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bfields label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 700; }
+.bfields input { font: 400 1rem 'Manrope',sans-serif; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.bfields input:focus { border-color: var(--accent); outline: none; }
+.booking-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
+.bk-summary { font-size: 0.92rem; color: var(--muted); }
+.bk-summary b { color: var(--ink); }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.bk-err { color: #B42318; font-size: 0.88rem; }
+.bdone { padding: 34px 22px; display: grid; gap: 14px; text-align: left; }
+.bdone .bcheck { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 1.5rem; font-weight: 800; }
+.bticket { background: var(--bg); border-radius: 12px; padding: 16px; display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .bfields { grid-template-columns: 1fr; } }
+.dayline { margin: 0 0 18px; }
+.dl-read { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 14px; }
+.dl-read strong { white-space: nowrap; font-family: 'Bricolage Grotesque',sans-serif; font-weight: 800; font-size: 1.7rem; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.dl-read strong.empty { color: #A3ADBD; font-size: 1.15rem; }
+.dl-read small { color: var(--muted); font-size: .76rem; line-height: 1.3; text-align: right; max-width: 48%; }
+.dl-track { position: relative; height: 10px; border-radius: 99px; background: #D3D9E2; cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.dl-track.dragging { cursor: grabbing; }
+.dl-track.dragging .dl-pick { transition: none; transform: scaleY(1.25); }
+.dl-track::before { content: ""; position: absolute; inset: -16px 0; }
+.dl-busy { position: absolute; top: 2px; bottom: 2px; border-radius: 99px; background: var(--signal); pointer-events: none; }
+.dl-pick { position: absolute; top: -4px; bottom: -4px; cursor: grab; border-radius: 99px; background: var(--accent); box-shadow: 0 0 0 4px var(--soft), 0 6px 14px -4px oklch(0% 0 0 / .3); transition: left .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.dl-hours { position: relative; height: 14px; margin-top: 10px; font-size: .68rem; color: #8B97AC; font-variant-numeric: tabular-nums; }
+.dl-hours span { position: absolute; top: 0; transform: translateX(-50%); }
+.dl-hours span::before { content: ""; position: absolute; left: 50%; top: -6px; width: 1px; height: 3px; background: #C6CFDB; }
+.dl-hours span:first-child { transform: none; }
+.dl-hours span:first-child::before { left: 0; }
+.dl-hours span:last-child { transform: translateX(-100%); }
+.dl-hours span:last-child::before { left: auto; right: 0; }
+.dl-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: .72rem; color: var(--muted); }
+.dl-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 99px; margin-right: 5px; vertical-align: 1px; }
+.booking-body { gap: 10px; }
+.booking-foot { margin-top: 8px; }
+.bstep { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: border-color .3s, box-shadow .3s, background .3s; }
+.bstep.open { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 10px 26px -18px oklch(0% 0 0 / .3); }
+.bstep.locked { background: var(--bg); }
+.bstep-head { width: 100%; display: flex; align-items: center; gap: 12px; padding: 13px 16px; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; border-radius: 14px; }
+.bstep.locked .bstep-head { cursor: not-allowed; color: #A3ADBD; }
+.bstep-num { flex: none; position: relative; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 800 .85rem 'Bricolage Grotesque',sans-serif; background: var(--bg); color: var(--muted); border: 1.5px solid var(--line); transition: background .3s, color .3s, border-color .3s, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.bstep-num svg { position: absolute; width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .35s .1s ease-out; }
+.bstep.open .bstep-num { background: var(--accent); border-color: var(--accent); color: #fff; transform: scale(1.06); }
+.bstep.is-done:not(.open) .bstep-num { background: var(--accent); border-color: var(--accent); }
+.bstep.is-done:not(.open) .bstep-num span { opacity: 0; }
+.bstep.is-done:not(.open) .bstep-num svg { stroke-dashoffset: 0; }
+.bstep-title { font-weight: 700; font-size: .95rem; white-space: nowrap; }
+.bstep-sum { flex: 1; min-width: 0; text-align: right; color: var(--muted); font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; opacity: 0; transform: translateX(8px); transition: opacity .3s, transform .3s; }
+.bstep.is-done:not(.open) .bstep-sum { opacity: 1; transform: none; }
+.bstep-chev { flex: none; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); opacity: .5; transition: transform .35s cubic-bezier(.2,.8,.2,1); margin-left: auto; }
+.bstep-sum + .bstep-chev { margin-left: 0; }
+.bstep.open .bstep-chev { transform: rotate(-135deg) translate(-2px, -2px); }
+.bstep-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1); }
+.bstep.open .bstep-body { grid-template-rows: 1fr; }
+.bstep-inner { min-height: 0; overflow: hidden; padding: 0 16px; opacity: 0; transform: translateY(-6px); transition: opacity .3s, transform .35s, padding .45s; }
+.bstep.open .bstep-inner { padding: 4px 16px 16px; opacity: 1; transform: none; transition-delay: .08s; }
+.bstep-next { margin-top: 14px; }
+@media (max-width: 480px) { .bstep-head { padding: 12px 12px; gap: 10px; } .bstep-inner, .bstep.open .bstep-inner { padding-left: 12px; padding-right: 12px; } }
+.bopt { transition: border-color .2s, background .2s, transform .2s cubic-bezier(.34,1.56,.64,1); }
+.bopt:hover:not(:disabled) { transform: translateY(-2px); }
+.bopt:active:not(:disabled) { transform: scale(.95); }
+.bopt.just { animation: pop .35s cubic-bezier(.34,1.56,.64,1); }
+.bopt.enter { animation: rise .35s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 22ms); }
+.bfields input { transition: border-color .2s, box-shadow .2s; }
+.bfields input:focus { box-shadow: 0 0 0 4px var(--soft); }
+.bk-err.shake { animation: shake .4s; }
+.bdone > * { animation: rise .5s cubic-bezier(.2,.8,.2,1) backwards; }
+.bdone > :nth-child(2) { animation-delay: .15s; } .bdone > :nth-child(3) { animation-delay: .25s; } .bdone > :nth-child(4) { animation-delay: .35s; } .bdone > :nth-child(5) { animation-delay: .45s; }
+.bdone .bcheck { animation: pop-in .55s cubic-bezier(.34,1.56,.64,1) backwards; }
+.bdone .bcheck path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .4s .35s ease-out forwards; }
+#p-book .btn:disabled { opacity: .4; cursor: not-allowed; }
+@keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.3); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { #p-book *, #p-book *::before, #p-book *::after { animation: none !important; } .bdone .bcheck path { stroke-dashoffset: 0; } }
+.bdone-t{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;margin:0}
+.bk-note{color:var(--muted);font-size:15px;margin:0}
+.tag{color:var(--ink);background:var(--signal)}
+.btn{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,background .25s,color .25s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 22px -12px oklch(21.61% .0379 257.18 / .6)}
+.btn:active:not(:disabled){transform:scale(.97);box-shadow:none}
+.shop li{grid-template-columns:48px minmax(0,1fr) auto 40px;padding:8px}
+.pimg{display:block;width:48px;height:48px}
+.cart-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cart-l:not(:empty){margin:0 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.cart-l li{display:grid;grid-template-columns:auto minmax(0,1fr) 32px;gap:4px 12px;align-items:center;font-size:15px}
+.cart-l .cn{grid-column:1/3;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cart-l .del{grid-column:3;grid-row:1}
+.cart-l .qty{grid-column:1;grid-row:2}
+.cart-l .cp{grid-column:2/4;grid-row:2;text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line-strong);border-radius:var(--r-xs)}
+.qty button{width:32px;height:32px;border:0;background:none;font-size:18px;line-height:1;color:var(--ink);cursor:pointer}
+.qty span{min-width:20px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.del{width:32px;height:32px;border:0;border-radius:var(--r-xs);background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.qty button:hover,.del:hover{background:var(--bg);color:var(--ink)}
+.cart-sum{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px;padding-top:8px;border-top:1px solid var(--line);font-size:16px;color:var(--muted)}
+.cart-sum strong{color:var(--ink)}
+.try:disabled{opacity:.4;cursor:not-allowed}
+@media (max-width:420px){.shop li{grid-template-columns:48px minmax(0,1fr) 40px;row-gap:0}.shop .pimg{grid-row:1/3}.shop .p{grid-column:2;grid-row:2}.shop li>button{grid-column:3;grid-row:1/3}}
+.status::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:oklch(62% .15 150)}
+.status.wip::before{background:var(--signal)}
+.flip .case-incl{grid-column:1/span 6}
+.how{background:var(--ink);color:var(--surface);border-top:0}
+.how h2,.path h3{color:var(--surface)}
+.how-intro,.path p{color:oklch(81% .03 262)}
+.how .when{color:var(--signal)}
+.path{gap:76px;--step:.7s}
+.path li{padding:24px 0 0;border:0;--dl:calc(var(--i) * var(--step))}
+.path li::before{content:none}
+.fl-line{position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;background:var(--signal);transform-origin:left}
+.fa{position:absolute;overflow:visible;fill:none;stroke:var(--signal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fa-h{left:calc(100% + 9px);top:-32px;width:58px;height:44px}
+.fa-v{display:none}
+@media (max-width:999px){.path{grid-template-columns:minmax(0,1fr);gap:0}.path li{width:78%;padding:24px 0 0;border:0;--dl:0s}.path li:nth-child(even){margin-left:auto}.path li:not(:last-child){margin-bottom:92px}.fa-h{display:none}.fa-v{display:block;top:calc(100% + 12px);left:38%;width:130px;height:70px}.path li:nth-child(even) .fa-v{left:auto;right:38%;transform:scaleX(-1)}}
+.anim .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.anim .rv.in{opacity:1;transform:none}
+.anim .path li>:not(.fl-line):not(.fa){opacity:0;transform:translateY(14px);transition:opacity .6s ease var(--dl),transform .6s cubic-bezier(.2,.7,.2,1) var(--dl)}
+.anim .path li.in>:not(.fl-line):not(.fa){opacity:1;transform:none}
+.anim .fl-line{transform:scaleX(0);transition:transform .6s cubic-bezier(.6,0,.2,1) var(--dl)}
+.anim .path li.in .fl-line{transform:scaleX(1)}
+.anim .fa path{stroke-dasharray:1;stroke-dashoffset:1}
+.anim .fa-s{transition:stroke-dashoffset .6s cubic-bezier(.5,0,.3,1) calc(var(--dl) + .45s)}
+.anim .fa-t{transition:stroke-dashoffset .25s ease-out calc(var(--dl) + 1.02s)}
+.anim .path li.in .fa path{stroke-dashoffset:0}
+.contact{position:relative;margin-top:96px;background:var(--ink);color:var(--surface);border-radius:var(--r-l);padding:48px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.contact h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:42.6px;line-height:1.08;letter-spacing:-.02em;color:var(--surface);margin:0}
+.contact-head p{color:oklch(81% .03 262);margin:12px 0 0}
+.contact-list{display:grid;gap:14px}
+.contact-list a,.contact-list .c-area{position:relative;display:grid;color:var(--surface);text-decoration:none;background:rgba(255,255,255,.07);border-radius:12px;padding:14px 18px}
+.contact-list small{color:#8E9AB2;font-size:14px}
+.contact-list b{font-size:18px}
+.contact-list a{padding-right:44px;isolation:isolate;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s .1s,border-radius .3s}
+.contact-list a::after{content:"→";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:#8E9AB2;transition:transform .2s,color .2s}
+.contact-list a:hover{background:transparent;border-radius:12px 22px 12px 22px;transform:translateX(6px)}
+.contact-list a:hover::after{transform:translate(4px,-50%);color:#fff}
+.contact-list a:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.contact-list .c-mail{--g:linear-gradient(100deg,#1B37C9 0%,#2346E8 45%,#6C8BFF 100%);--fx1:#6C8BFF;--fx2:#FFC531}
+.contact-list .c-ig{--g:linear-gradient(100deg,#FEDA75 0%,#FA7E1E 25%,#D62976 55%,#962FBF 80%,#4F5BD5 100%);--fx1:#D62976;--fx2:#FEDA75}
+.contact-list .c-tel{--g:linear-gradient(100deg,#0F9D58 0%,#22C55E 50%,#0EA5A4 100%);--fx1:#22C55E;--fx2:#B7F7CF}
+.contact-list a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:12px 22px 12px 22px;background:var(--g);opacity:0;clip-path:inset(0 100% 0 0 round 12px);transition:clip-path .45s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.contact-list a:hover::before{opacity:1;clip-path:inset(0 0 0 0 round 12px 22px 12px 22px)}
+.contact-list a:hover small{color:rgba(255,255,255,.9)}
+.contact-list a:hover b,.contact-list a:hover small{text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.contact-list .fx{position:absolute;inset:0;pointer-events:none}
+.contact-list .fx i{position:absolute;display:block;opacity:0;transition:opacity .25s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.contact-list .fx i:nth-child(1){left:-12px;top:12px;width:22px;height:5px;border-radius:2px;background:var(--fx1);transform:translateX(10px) skewX(-25deg)}
+.contact-list .fx i:nth-child(2){left:-6px;top:20px;width:14px;height:5px;border-radius:2px;background:var(--fx2);transform:translateX(10px) skewX(-25deg)}
+.contact-list .fx i:nth-child(3){right:-7px;bottom:-6px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:13px solid var(--fx1);transform:translateY(-8px) rotate(20deg)}
+.contact-list .fx i:nth-child(4){right:22px;top:-9px;width:46px;height:2px;background:linear-gradient(90deg,transparent,var(--fx2));transform:scaleX(0);transform-origin:right}
+.contact-list a:hover .fx i{opacity:1}
+.contact-list a:hover .fx i:nth-child(1),.contact-list a:hover .fx i:nth-child(2){transform:translateX(0) skewX(-25deg)}
+.contact-list a:hover .fx i:nth-child(2){transition-delay:.06s}
+.contact-list a:hover .fx i:nth-child(3){transform:translateY(0) rotate(20deg);transition-delay:.1s}
+.contact-list a:hover .fx i:nth-child(4){transform:scaleX(1);transition-delay:.12s}
+@media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr);padding:32px 24px;margin-top:64px;gap:24px}.contact h3{font-size:31.25px}}
+.faq-box{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);transition:box-shadow .4s,border-color .4s}
+.faq-box.open{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:var(--shadow)}
+.faq-h{margin:0}
+.faq-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px;background:none;border:0;border-radius:var(--r-l);cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.faq-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.faq-tt{display:grid;gap:8px}
+.faq-tt small{font-family:'Manrope',sans-serif;font-size:18px;font-weight:400;letter-spacing:0;line-height:1.4;color:var(--muted)}
+.faq-toggle>i{flex:none;position:relative;width:48px;height:48px;border-radius:50%;background:var(--ink);transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .3s}
+.faq-toggle>i::before,.faq-toggle>i::after{content:"";position:absolute;left:50%;top:50%;width:40%;height:2px;border-radius:2px;background:var(--surface);transform:translate(-50%,-50%);transition:transform .4s}
+.faq-toggle>i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-box.open .faq-toggle>i{transform:rotate(180deg);background:var(--accent)}
+.faq-box.open .faq-toggle>i::after{transform:translate(-50%,-50%) rotate(0deg)}
+@media (hover:hover){.faq-toggle:hover>i{transform:scale(1.08)}.faq-box.open .faq-toggle:hover>i{transform:rotate(180deg) scale(1.08)}}
+.faq-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.2,.8,.2,1)}
+.faq-box.open .faq-panel{grid-template-rows:1fr}
+.faq-in{min-height:0;overflow:hidden;padding:0 32px}
+.faq-box.open .faq-in{padding-bottom:32px}
+.faq-in .faq-list{max-width:820px}
+.faq-more{margin:32px 0 0;color:var(--muted)}
+.bstep-num,.faq-toggle>i,.bdone .bcheck{corner-shape:round}
+.faq-more a{color:var(--ink);font-weight:700}
+@media (max-width:600px){.faq-toggle{padding:24px}.faq-in{padding:0 24px}.faq-toggle>i{width:40px;height:40px}.faq-tt small{font-size:16px}}
 """
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ezegyfiok.goatcounter.com; "
@@ -532,14 +679,14 @@ ASK = """<section class="ask" id="ajanlat" aria-labelledby="ask-title"><div clas
       <button class="btn btn-line" type="submit">Kérem a visszahívást</button>
     </form>
   </div>
-  <div class="direct">
-    <div class="direct-head"><h3>Inkább írnál közvetlenül?</h3><p>Egy munkanapon belül válaszolunk.</p></div>
-    <dl>
-      <div><dt>E-mail</dt><dd><a href="mailto:info@beallit.hu">info@beallit.hu</a></dd></div>
-      <div><dt>Telefon</dt><dd><a href="tel:+36301909700">+36&nbsp;30&nbsp;190&nbsp;9700</a></dd></div>
-      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/beall.it/">@beall.it</a></dd></div>
-      <div><dt>Terület</dt><dd>Siófok, Veszprém, Székesfehérvár és a Balaton-part; online bárhonnan</dd></div>
-    </dl>
+  <div class="contact">
+    <div class="contact-head"><h3>Inkább írnál közvetlenül?</h3><p>Ha kérdésed van, vagy nem szeretnél űrlapot kitölteni, itt is elérsz minket. Egy munkanapon belül válaszolunk.</p></div>
+    <div class="contact-list">
+      <a class="c-mail" href="mailto:info@beallit.hu"><small>E-mail</small><b>info@beallit.hu</b></a>
+      <a class="c-ig" href="https://www.instagram.com/beall.it/" target="_blank" rel="noopener noreferrer"><small>Instagram</small><b>@beall.it</b></a>
+      <a class="c-tel" href="tel:+36301909700"><small>Telefon</small><b>+36&nbsp;30&nbsp;190&nbsp;9700</b></a>
+      <div class="c-area"><small>Terület</small><b>Siófok, Veszprém, Székesfehérvár és a Balaton-part; online bárhonnan</b></div>
+    </div>
   </div>
 </div></section>
 """
@@ -569,7 +716,7 @@ FAQ = [
 FAQ_BY_Q = {q: a for _, items in FAQ for q, a in items}
 
 
-def faq_html(groups, title="Gyakori kérdések", side="Ár, határidő, üzemeltetés és minden, ami még eszedbe juthat."):
+def faq_html(groups, title="Gyakori kérdések", side="Ár, határidő, üzemeltetés és minden, ami még eszedbe juthat.", fold=False):
     body = ""
     first = True
     for g, items in groups:
@@ -578,6 +725,18 @@ def faq_html(groups, title="Gyakori kérdések", side="Ár, határidő, üzemelt
         for q, a in items:
             body += f"    <details{' open' if first else ''}><summary>{q}</summary><p>{a}</p></details>\n"
             first = False
+    if fold:
+        return f"""<section class="faq" id="gyik" aria-labelledby="faq-title"><div class="wrap">
+  <div class="faq-box open" id="faq-box">
+    <h2 class="faq-h" id="faq-title"><button class="faq-toggle" type="button" aria-expanded="true" aria-controls="faq-panel"><span class="faq-tt"><span class="faq-title">{title}</span><small>{side}</small></span><i aria-hidden="true"></i></button></h2>
+    <div class="faq-panel" id="faq-panel"><div class="faq-in">
+      <div class="faq-list">
+{body}      </div>
+      <p class="faq-more">Ha a kérdésed nincs itt, tedd fel a <a href="#ajanlat">kérdőív végén</a>, vagy <a href="mailto:info@beallit.hu">írj nekünk</a>.</p>
+    </div></div>
+  </div>
+</div></section>
+"""
     return f"""<section class="faq" id="gyik" aria-labelledby="faq-title"><div class="wrap faq-grid">
   <div class="faq-side">
     <h2 id="faq-title">{title}</h2>
@@ -623,31 +782,87 @@ HERO = """<section class="hero" aria-labelledby="hero-title"><div class="wrap">
         <button type="button" role="tab" id="t-calc" aria-selected="false" aria-controls="p-calc" tabindex="-1">Kalkulátor</button>
       </div>
       <div role="tabpanel" id="p-book" aria-labelledby="t-book">
-        <div class="card-head"><span class="salon">Minta Szalon</span><span class="tag">minta</span></div>
-        <ol class="steps" aria-label="Foglalás lépései"><li aria-current="step">Szolgáltatás</li><li>Nap</li><li>Időpont</li><li>Adataid</li></ol>
-        <div id="bk-body" aria-live="polite">
-          <ul class="svc" aria-label="Szolgáltatások">
-            <li><button type="button" aria-pressed="true"><span class="n">Női hajvágás<span class="t">60 perc</span></span><span class="p">9&nbsp;500&nbsp;Ft</span></button></li>
-            <li><button type="button" aria-pressed="false"><span class="n">Férfi hajvágás<span class="t">30 perc</span></span><span class="p">5&nbsp;500&nbsp;Ft</span></button></li>
-            <li><button type="button" aria-pressed="false"><span class="n">Festés<span class="t">120 perc</span></span><span class="p">18&nbsp;000&nbsp;Ft</span></button></li>
-            <li><button type="button" aria-pressed="false"><span class="n">Szakálligazítás<span class="t">30 perc</span></span><span class="p">3&nbsp;500&nbsp;Ft</span></button></li>
-          </ul>
+        <div class="card-head"><span class="salon">Minta Szalon</span><span class="tag">Demó</span></div>
+        <div class="booking" id="booking">
+        <div class="booking-body" id="bookingForm">
+        <div class="bstep" data-step="service">
+        <button type="button" class="bstep-head" aria-expanded="false" aria-controls="bs-service">
+        <span class="bstep-num"><span>1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="bstep-title">Szolgáltatás</span>
+        <span class="bstep-sum"></span>
+        <span class="bstep-chev" aria-hidden="true"></span>
+        </button>
+        <div class="bstep-body" id="bs-service"><div class="bstep-inner">
+        <div class="bopts" id="services" role="group" aria-label="Szolgáltatás"></div>
+        </div></div>
         </div>
-        <button class="try" id="bk-go" type="button">Próbáld ki a foglalót</button>
+        <div class="bstep" data-step="day">
+        <button type="button" class="bstep-head" aria-expanded="false" aria-controls="bs-day">
+        <span class="bstep-num"><span>2</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="bstep-title">Nap</span>
+        <span class="bstep-sum"></span>
+        <span class="bstep-chev" aria-hidden="true"></span>
+        </button>
+        <div class="bstep-body" id="bs-day"><div class="bstep-inner">
+        <div class="bopts" id="days" role="group" aria-label="Nap"></div>
+        </div></div>
+        </div>
+        <div class="bstep" data-step="slot">
+        <button type="button" class="bstep-head" aria-expanded="false" aria-controls="bs-slot">
+        <span class="bstep-num"><span>3</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="bstep-title">Időpont</span>
+        <span class="bstep-sum"></span>
+        <span class="bstep-chev" aria-hidden="true"></span>
+        </button>
+        <div class="bstep-body" id="bs-slot"><div class="bstep-inner">
+        <div class="dayline" id="dayline" hidden></div>
+        <div class="bopts" id="slots" role="group" aria-label="Időpont"></div>
+        <button type="button" class="btn btn-primary btn-small bstep-next" id="slotNext" hidden>Tovább az adatokhoz</button>
+        </div></div>
+        </div>
+        <div class="bstep" data-step="data">
+        <button type="button" class="bstep-head" aria-expanded="false" aria-controls="bs-data">
+        <span class="bstep-num"><span>4</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="bstep-title">Adataid</span>
+        <span class="bstep-sum"></span>
+        <span class="bstep-chev" aria-hidden="true"></span>
+        </button>
+        <div class="bstep-body" id="bs-data"><div class="bstep-inner">
+        <div class="bfields">
+        <label for="bName">Név<input id="bName" type="text" maxlength="80" autocomplete="name" placeholder="Kiss Anna"></label>
+        <label for="bEmail">E-mail<input id="bEmail" type="email" maxlength="120" autocomplete="email" placeholder="anna@pelda.hu"></label>
+        </div>
+        </div></div>
+        </div>
+        <div class="booking-foot">
+        <div class="bk-summary" id="summary">Válassz szolgáltatást.</div>
+        <button type="button" class="btn btn-primary" id="bookBtn" disabled>Foglalás</button>
+        </div>
+        <div class="bk-err" id="bErr" role="alert"></div>
+        </div>
+        <div class="bdone" id="bookingDone" hidden>
+        <div class="bcheck" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></div>
+        <p class="bdone-t">Időpont lefoglalva</p>
+        <div class="bticket" id="ticket"></div>
+        <p class="bk-note">Élesben most visszaigazoló e-mail menne ki, és egy nappal előtte emlékeztető. Ez demó: semmit nem küldtünk el, és a beírt adatokat sem tároljuk.</p>
+        <button type="button" class="btn btn-line btn-small" id="resetBtn" style="justify-self:start">Új foglalás</button>
+        </div>
+        </div>
       </div>
       <div role="tabpanel" id="p-shop" aria-labelledby="t-shop" hidden>
-        <div class="card-head"><span class="salon">Minta Kávépörkölő</span><span class="tag">minta</span></div>
+        <div class="card-head"><span class="salon">Minta Kávépörkölő</span><span class="tag">Demó</span></div>
         <ul class="shop" aria-label="Termékek">
-          <li><span class="n">Etióp Yirgacheffe<span class="t">250 g, szemes</span></span><span class="p">4&nbsp;490&nbsp;Ft</span><button type="button" data-price="4490" aria-label="Kosárba: Etióp Yirgacheffe">+</button></li>
-          <li><span class="n">Brazil Santos<span class="t">250 g, őrölt</span></span><span class="p">3&nbsp;490&nbsp;Ft</span><button type="button" data-price="3490" aria-label="Kosárba: Brazil Santos">+</button></li>
-          <li><span class="n">Házi keverék<span class="t">1 kg, szemes</span></span><span class="p">11&nbsp;990&nbsp;Ft</span><button type="button" data-price="11990" aria-label="Kosárba: Házi keverék">+</button></li>
+          <li data-name="Etióp Yirgacheffe" data-price="4490"><svg class="pimg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="10" fill="#F6E7DD"/><path d="M16 15h16l2.5 24a2 2 0 0 1-2 2.2h-17a2 2 0 0 1-2-2.2z" fill="#B4552D"/><path d="M16 15l2-5h12l2 5z" fill="#B4552D" opacity=".7"/><rect x="18.5" y="22" width="11" height="10" rx="1.5" fill="#fff" opacity=".92"/><g transform="rotate(25 24 27)"><ellipse cx="24" cy="27" rx="2.6" ry="3.4" fill="#B4552D"/><path d="M24 24c-.6 2-.6 4 0 6" stroke="#fff" stroke-width=".9" fill="none"/></g></svg><span class="n">Etióp Yirgacheffe<span class="t">250 g, szemes</span></span><span class="p">4&nbsp;490&nbsp;Ft</span><button type="button" data-id="0" aria-label="Kosárba: Etióp Yirgacheffe">+</button></li>
+          <li data-name="Brazil Santos" data-price="3490"><svg class="pimg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="10" fill="#E4F0E6"/><path d="M16 15h16l2.5 24a2 2 0 0 1-2 2.2h-17a2 2 0 0 1-2-2.2z" fill="#3E7A4F"/><path d="M16 15l2-5h12l2 5z" fill="#3E7A4F" opacity=".7"/><rect x="18.5" y="22" width="11" height="10" rx="1.5" fill="#fff" opacity=".92"/><g transform="rotate(25 24 27)"><ellipse cx="24" cy="27" rx="2.6" ry="3.4" fill="#3E7A4F"/><path d="M24 24c-.6 2-.6 4 0 6" stroke="#fff" stroke-width=".9" fill="none"/></g></svg><span class="n">Brazil Santos<span class="t">250 g, őrölt</span></span><span class="p">3&nbsp;490&nbsp;Ft</span><button type="button" data-id="1" aria-label="Kosárba: Brazil Santos">+</button></li>
+          <li data-name="Házi keverék" data-price="11990"><svg class="pimg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="10" fill="#E3E8FD"/><path d="M16 15h16l2.5 24a2 2 0 0 1-2 2.2h-17a2 2 0 0 1-2-2.2z" fill="#0E1A2B"/><path d="M16 15l2-5h12l2 5z" fill="#0E1A2B" opacity=".7"/><rect x="18.5" y="22" width="11" height="10" rx="1.5" fill="#fff" opacity=".92"/><g transform="rotate(25 24 27)"><ellipse cx="24" cy="27" rx="2.6" ry="3.4" fill="#0E1A2B"/><path d="M24 24c-.6 2-.6 4 0 6" stroke="#fff" stroke-width=".9" fill="none"/></g></svg><span class="n">Házi keverék<span class="t">1 kg, szemes</span></span><span class="p">11&nbsp;990&nbsp;Ft</span><button type="button" data-id="2" aria-label="Kosárba: Házi keverék">+</button></li>
         </ul>
-        <p class="cart" aria-live="polite"><span>Kosár: <span id="cart-n">1 termék</span></span><strong id="cart-sum">4&nbsp;490&nbsp;Ft</strong></p>
+        <ul class="cart-l" id="cart-l" aria-label="Kosár tartalma"></ul>
+        <p class="cart-sum" aria-live="polite"><span id="cart-n">Kosár: 1 termék</span><strong id="cart-sum">4&nbsp;490&nbsp;Ft</strong></p>
         <p class="demo-note" id="shop-note" hidden>Itt jönne a bankkártyás fizetés és a szállítás kiválasztása. Ez csak minta, nem rendeltél semmit. <a href="#ajanlat">Ilyen boltot szeretnék</a></p>
         <button class="try" id="shop-go" type="button">Tovább a fizetéshez</button>
       </div>
       <div role="tabpanel" id="p-calc" aria-labelledby="t-calc" hidden><form class="calc" id="calc-f">
-        <div class="card-head"><span class="salon">Minta Autókozmetika</span><span class="tag">minta</span></div>
+        <div class="card-head"><span class="salon">Minta Autókozmetika</span><span class="tag">Demó</span></div>
         <fieldset><legend>Autó mérete</legend><div class="seg">
           <label><input type="radio" name="size" value="1" checked>Kisautó</label>
           <label><input type="radio" name="size" value="1.2">Közepes</label>
@@ -722,7 +937,7 @@ WORK = """<section class="work" id="munkaink" aria-labelledby="work-title"><div 
   <h2 id="work-title">Munkáink</h2>
   <article class="case">
     <div class="case-text">
-      <p class="status">Elkészült · fodrász</p>
+      <p class="status ok">Elkészült · fodrász</p>
       <h3>Weboldal online időpontfoglalóval és webshoppal</h3>
       <p>Egy fodrásznak készült: a vendégei a weboldalon tájékozódnak, telefonról foglalhatnak időpontot, és a webshopban vásárolhatnak is.</p>
       <p>Az oldal elkészült, a használata még előtte áll, ezért eredményt még nem tudunk mutatni. Ha lesz, ide írjuk.</p>
@@ -733,6 +948,19 @@ WORK = """<section class="work" id="munkaink" aria-labelledby="work-title"><div 
       <p class="fine">Az ügyfél nevét nem írjuk ki.</p>
     </div>
   </article>
+  <article class="case flip">
+    <div class="case-text">
+      <p class="status wip">Most készül · mobil autókozmetika</p>
+      <h3>Weboldal és foglalási rendszer mobil szolgáltatásnak</h3>
+      <p>Az ügyfelek kiválasztják a csomagot, és foglalás előtt látják a pontos árat. A rendszer minden este kiszámolja a másnapi munkák legkevesebb utazással járó sorrendjét, a munkás pedig a telefonján kapja meg a napi listát címmel, navigációval és az elkérendő összeggel.</p>
+      <p>A fejlesztés most zajlik. Ha elkészül, ide írjuk, mi lett belőle.</p>
+    </div>
+    <div class="card case-incl">
+      <p class="incl-title">Ami készül</p>
+      <ul class="check"><li>Weboldal csomagokkal és pontos árakkal</li><li>Online foglalás</li><li>Napi útvonal és munkalista a munkásnak</li><li>Kezelőfelület a naptárhoz, az árakhoz és a tartalomhoz</li></ul>
+      <p class="fine">Az ügyfél nevét nem írjuk ki.</p>
+    </div>
+  </article>
 </div></section>
 """
 
@@ -740,10 +968,10 @@ HOW = """<section class="how" id="folyamat" aria-labelledby="how-title"><div cla
   <h2 id="how-title">Hogyan dolgozunk?</h2>
   <p class="how-intro">Négy lépés az első üzenettől addig, hogy önállóan használod.</p>
   <ol class="path">
-    <li><p class="when">kb. 2 perc</p><h3>Kérdőív</h3><p>Elmondod, hogyan dolgozol most, és mi zavar benne. Ingyenes, és nem kötelez semmire.</p></li>
-    <li><p class="when">válasz 1 munkanapon belül</p><h3>Ajánlat és látványterv</h3><p>Pontosan leírjuk, mit állítunk be, mennyiért és mikorra, és megmutatjuk, hogyan nézne ki.</p></li>
-    <li><p class="when">néhány naptól 1–2 hétig</p><h3>Elkészítés</h3><p>Elkészítjük, és közösen kipróbáljuk, mielőtt élesbe megy.</p></li>
-    <li><p class="when">hibánál max. 2 munkanap</p><h3>Betanítás és támogatás</h3><p>Megmutatjuk a használatát, és később is segítünk, ha elakadsz.</p></li>
+    <li style="--i:0"><span class="fl-line" aria-hidden="true"></span><p class="when">kb. 2 perc</p><h3>Kérdőív</h3><p>Elmondod, hogyan dolgozol most, és mi zavar benne. Ingyenes, és nem kötelez semmire.</p><svg class="fa fa-h" viewBox="0 0 60 40" aria-hidden="true"><path class="fa-s" pathLength="1" d="M4 31 C 14 9, 38 2, 54 21"/><path class="fa-t" pathLength="1" d="M44 18 L55 22 L52 10"/></svg><svg class="fa fa-v" viewBox="0 0 130 72" aria-hidden="true"><path class="fa-s" pathLength="1" d="M10 4 C 4 46, 72 28, 116 62"/><path class="fa-t" pathLength="1" d="M103 63 L117 63 L113 50"/></svg></li>
+    <li style="--i:1"><span class="fl-line" aria-hidden="true"></span><p class="when">válasz 1 munkanapon belül</p><h3>Ajánlat és látványterv</h3><p>Pontosan leírjuk, mit állítunk be, mennyiért és mikorra, és megmutatjuk, hogyan nézne ki.</p><svg class="fa fa-h" viewBox="0 0 60 40" aria-hidden="true"><path class="fa-s" pathLength="1" d="M4 31 C 14 9, 38 2, 54 21"/><path class="fa-t" pathLength="1" d="M44 18 L55 22 L52 10"/></svg><svg class="fa fa-v" viewBox="0 0 130 72" aria-hidden="true"><path class="fa-s" pathLength="1" d="M10 4 C 4 46, 72 28, 116 62"/><path class="fa-t" pathLength="1" d="M103 63 L117 63 L113 50"/></svg></li>
+    <li style="--i:2"><span class="fl-line" aria-hidden="true"></span><p class="when">néhány naptól 1–2 hétig</p><h3>Elkészítés</h3><p>Elkészítjük, és közösen kipróbáljuk, mielőtt élesbe megy.</p><svg class="fa fa-h" viewBox="0 0 60 40" aria-hidden="true"><path class="fa-s" pathLength="1" d="M4 31 C 14 9, 38 2, 54 21"/><path class="fa-t" pathLength="1" d="M44 18 L55 22 L52 10"/></svg><svg class="fa fa-v" viewBox="0 0 130 72" aria-hidden="true"><path class="fa-s" pathLength="1" d="M10 4 C 4 46, 72 28, 116 62"/><path class="fa-t" pathLength="1" d="M103 63 L117 63 L113 50"/></svg></li>
+    <li style="--i:3"><span class="fl-line" aria-hidden="true"></span><p class="when">hibánál max. 2 munkanap</p><h3>Betanítás és támogatás</h3><p>Megmutatjuk a használatát, és később is segítünk, ha elakadsz.</p></li>
   </ol>
 </div></section>
 """
@@ -764,7 +992,7 @@ INDEX = page("BeállIT – Weboldal, online foglaló és webáruház kisvállalk
              "/", [LD_ORG, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                  {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a).replace("&nbsp;", " ")}}
                  for _, items in FAQ for q, a in items]}],
-             HERO + SERVICES_SEC + WORK + HOW + ABOUT + "").replace(ASK + "</main>", ASK + faq_html(FAQ) + "</main>")
+             HERO + SERVICES_SEC + WORK + HOW + ABOUT + "").replace(ASK + "</main>", ASK + faq_html(FAQ, fold=True) + "</main>")
 
 
 # ---------- Aloldalak ----------

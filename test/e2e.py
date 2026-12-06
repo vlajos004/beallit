@@ -27,13 +27,32 @@ with sync_playwright() as p:
         if code != 200: bad.append(f'link {l}: {code}')
     # Demók a főoldalon
     pg.goto(B + '/#nostat')
-    pg.click('#t-calc'); pg.click('#calc-f label:has-text("Közepes")')
-    s1 = pg.text_content('#calc-sum'); assert 'Ft' in s1, s1
+    pg.click('#t-calc')
+    def calc(size, pack, extra=False):
+        pg.click(f'#calc-f label:has-text("{size}")'); pg.click(f'#calc-f label:has-text("{pack}")')
+        if pg.is_checked('#calc-f input[name=extra]') != extra: pg.click('#calc-f .extra')
+        return pg.text_content('#calc-sum').replace('\u00a0', ' ')
+    for args, want in [(("Kisautó", "Teljes"), "14 000 Ft"), (("Közepes", "Külső"), "7 200 Ft"), (("SUV", "Belső", True), "20 600 Ft")]:
+        got = calc(*args); assert got == want, (args, got)
+    # Webáruház: hozzáadás, csökkentés, törlés
+    pg.click('#t-shop')
+    pg.click('.shop [data-id="1"]'); pg.click('.shop [data-id="1"]')
+    assert '3 termék' in pg.text_content('#cart-n'), pg.text_content('#cart-n')
+    pg.click('#cart-l [data-id="1"][data-d="-1"]')
+    assert '2 termék' in pg.text_content('#cart-n')
+    pg.click('#cart-l [data-id="0"][data-d="0"]'); pg.click('#cart-l [data-id="1"][data-d="0"]')
+    assert pg.text_content('#cart-n') == 'A kosár üres' and pg.is_disabled('#shop-go')
+    # Foglaló (élő oldalról átemelve)
     pg.click('#t-book')
-    pg.click('#bk-go'); pg.click('#bk-body .slot-b >> nth=0'); pg.wait_for_timeout(300)
-    pg.click('#bk-body .slot-b >> nth=1'); pg.wait_for_timeout(300)
-    pg.fill('#bk-name', 'Teszt Elek'); pg.click('#bk-go')
-    done = pg.text_content('#bk-body'); assert 'várunk' in done, done
+    pg.click('#services .bopt >> nth=1'); pg.wait_for_timeout(300)
+    pg.click('#days .bopt >> nth=0'); pg.wait_for_timeout(300)
+    pg.click('#slots .bopt:not(:disabled) >> nth=0'); pg.wait_for_timeout(200)
+    pg.click('#slotNext'); pg.wait_for_timeout(400)
+    pg.fill('#bName', 'Teszt Elek'); pg.fill('#bEmail', 'teszt@pelda.hu'); pg.click('#bookBtn'); pg.wait_for_timeout(300)
+    done = pg.text_content('#bookingDone'); assert 'lefoglalva' in done and 'Teszt Elek' in done, done
+    # GYIK blokk
+    assert pg.get_attribute('#faq-box .faq-toggle', 'aria-expanded') == 'false'
+    pg.click('#faq-box .faq-toggle'); assert pg.get_attribute('#faq-box .faq-toggle', 'aria-expanded') == 'true'
     # Kvíz végig
     pg.click('#qOpen'); pg.wait_for_selector('dialog[open]')
     for i in range(20):
