@@ -298,6 +298,7 @@ input,textarea,select{font:inherit}
 .sub-grid h2{grid-column:1/span 4;margin:0}
 .sub-body{grid-column:6/span 7}
 .sub-body>p{margin:0 0 24px;max-width:60ch}
+.demo-sub{margin:0 0 32px;max-width:560px}
 .sub-body .check li{padding-top:8px;padding-bottom:8px}
 .sub-body .check li::before{top:16px}
 .related{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -1079,6 +1080,13 @@ INDEX = page("BeállIT – Weboldal, online foglaló és webáruház vállalkoz�
 
 
 # ---------- Aloldalak ----------
+# A főoldali foglaló demó, fülek nélkül, a foglaló aloldalra (ugyanaz a markup, így az app.js ugyanúgy kezeli)
+_a = HERO.index('<div role="tabpanel" id="p-book" aria-labelledby="t-book">')
+BOOK_DEMO = ('<figure class="demo demo-sub"><div class="card">'
+             + HERO[_a:HERO.index('<div role="tabpanel" id="p-shop"')].replace('<div role="tabpanel" id="p-book" aria-labelledby="t-book">', '<div id="p-book">', 1).rstrip()
+             + '</div></figure>')
+
+
 def sub_page(path, name, title, desc, h1, lead, facts, incl_title, incl, extra_title, extra, faq_qs):
     facts_html = "".join(f"<div><dt>{k}</dt><dd>{v}{f'<small>{s}</small>' if s else ''}</dd></div>" for k, v, s in facts)
     others = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in SERVICES if h != path)
@@ -1142,7 +1150,7 @@ SUBS = {
          "A weboldaladba építve vagy külön linken, például az Instagram-profilodban és a Google Cégprofilodban",
          "Egyszeri díj és havidíj, a foglalások után nem fizetsz jutalékot"],
         "Próbáld ki",
-        "<p>A főoldalon kipróbálhatsz egy mintafoglalót egy kitalált szalonnal: szolgáltatás, nap, időpont, név. Egy perc, és semmit nem küld el.</p><p><a class=\"btn btn-line\" href=\"/\">Mintafoglaló a főoldalon</a></p>",
+        "<p>Foglalj egy időpontot egy kitalált szalonnál: szolgáltatás, nap, időpont, név. Egy perc, és semmit nem küld el.</p>" + BOOK_DEMO,
         ["Mennyibe kerül egy weboldal vagy egy online foglaló?", "Mennyire kell értenem a technikához?", "Mi történik, ha valami nem működik?"]),
     "webaruhaz-keszites": sub_page(
         "/webaruhaz-keszites/", "Webáruház-készítés",

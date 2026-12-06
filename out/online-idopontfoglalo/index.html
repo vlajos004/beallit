@@ -306,6 +306,7 @@ input,textarea,select{font:inherit}
 .sub-grid h2{grid-column:1/span 4;margin:0}
 .sub-body{grid-column:6/span 7}
 .sub-body>p{margin:0 0 24px;max-width:60ch}
+.demo-sub{margin:0 0 32px;max-width:560px}
 .sub-body .check li{padding-top:8px;padding-bottom:8px}
 .sub-body .check li::before{top:16px}
 .related{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -661,7 +662,74 @@ html{scroll-padding-top:88px}
 </div></section>
 <section class="sub-sec" aria-labelledby="extra-title"><div class="wrap sub-grid">
   <h2 id="extra-title">Próbáld ki</h2>
-  <div class="sub-body"><p>A főoldalon kipróbálhatsz egy mintafoglalót egy kitalált szalonnal: szolgáltatás, nap, időpont, név. Egy perc, és semmit nem küld el.</p><p><a class="btn btn-line" href="/">Mintafoglaló a főoldalon</a></p>
+  <div class="sub-body"><p>Foglalj egy időpontot egy kitalált szalonnál: szolgáltatás, nap, időpont, név. Egy perc, és semmit nem küld el.</p><figure class="demo demo-sub"><div class="card"><div id="p-book">
+        <div class="card-head"><span class="salon">Minta Szalon</span><span class="tag">Demó</span></div>
+        <div class="booking" id="booking">
+        <div class="booking-body" id="bookingForm">
+        <div class="bstep" data-step="service">
+        <button type="button" class="bstep-head" aria-expanded="false" aria-controls="bs-service">
+        <span class="bstep-num"><span>1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="bstep-title">Szolgáltatás</span>
+        <span class="bstep-sum"></span>
+        <span class="bstep-chev" aria-hidden="true"></span>
+        </button>
+        <div class="bstep-body" id="bs-service"><div class="bstep-inner">
+        <div class="bopts" id="services" role="group" aria-label="Szolgáltatás"></div>
+        </div></div>
+        </div>
+        <div class="bstep" data-step="day">
+        <button type="button" class="bstep-head" aria-expanded="false" aria-controls="bs-day">
+        <span class="bstep-num"><span>2</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="bstep-title">Nap</span>
+        <span class="bstep-sum"></span>
+        <span class="bstep-chev" aria-hidden="true"></span>
+        </button>
+        <div class="bstep-body" id="bs-day"><div class="bstep-inner">
+        <div class="bopts" id="days" role="group" aria-label="Nap"></div>
+        </div></div>
+        </div>
+        <div class="bstep" data-step="slot">
+        <button type="button" class="bstep-head" aria-expanded="false" aria-controls="bs-slot">
+        <span class="bstep-num"><span>3</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="bstep-title">Időpont</span>
+        <span class="bstep-sum"></span>
+        <span class="bstep-chev" aria-hidden="true"></span>
+        </button>
+        <div class="bstep-body" id="bs-slot"><div class="bstep-inner">
+        <div class="dayline" id="dayline" hidden></div>
+        <div class="bopts" id="slots" role="group" aria-label="Időpont"></div>
+        <button type="button" class="btn btn-primary btn-small bstep-next" id="slotNext" hidden>Tovább az adatokhoz</button>
+        </div></div>
+        </div>
+        <div class="bstep" data-step="data">
+        <button type="button" class="bstep-head" aria-expanded="false" aria-controls="bs-data">
+        <span class="bstep-num"><span>4</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="bstep-title">Adataid</span>
+        <span class="bstep-sum"></span>
+        <span class="bstep-chev" aria-hidden="true"></span>
+        </button>
+        <div class="bstep-body" id="bs-data"><div class="bstep-inner">
+        <div class="bfields">
+        <label for="bName">Név<input id="bName" type="text" maxlength="80" autocomplete="name" placeholder="Kiss Anna"></label>
+        <label for="bEmail">E-mail<input id="bEmail" type="email" maxlength="120" autocomplete="email" placeholder="anna@pelda.hu"></label>
+        </div>
+        </div></div>
+        </div>
+        <div class="booking-foot">
+        <div class="bk-summary" id="summary">Válassz szolgáltatást.</div>
+        <button type="button" class="btn btn-primary" id="bookBtn" disabled>Foglalás</button>
+        </div>
+        <div class="bk-err" id="bErr" role="alert"></div>
+        </div>
+        <div class="bdone" id="bookingDone" hidden>
+        <div class="bcheck" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></div>
+        <p class="bdone-t">Időpont lefoglalva</p>
+        <div class="bticket" id="ticket"></div>
+        <p class="bk-note">Élesben most visszaigazoló e-mail menne ki, és egy nappal előtte emlékeztető. Ez demó: semmit nem küldtünk el, és a beírt adatokat sem tároljuk.</p>
+        <button type="button" class="btn btn-line btn-small" id="resetBtn" style="justify-self:start">Új foglalás</button>
+        </div>
+        </div>
+      </div></div></figure>
     <p class="incl-title">További szolgáltatásaink</p>
     <ul class="related"><li><a href="/weboldal-keszites/">Weboldal-készítés</a></li><li><a href="/webaruhaz-keszites/">Webáruház-készítés</a></li></ul>
   </div>

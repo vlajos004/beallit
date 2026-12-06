@@ -66,6 +66,17 @@ with sync_playwright() as p:
     for i in (2, 1): pg.click(f'.shop [data-id="{i}"]')
     pg.wait_for_timeout(600); assert pg.text_content('#ship-t') == 'Ingyenes a szállítás', pg.text_content('#ship-t')
     pg.click('#t-book')
+    # Foglaló az aloldalon is (fülek nélkül, ide visz a hirdetés)
+    pg.goto(B + '/online-idopontfoglalo/#nostat'); pg.wait_for_timeout(300)
+    pg.click('#services .bopt >> nth=0'); pg.wait_for_timeout(300)
+    pg.click('#days .bopt >> nth=0'); pg.wait_for_timeout(300)
+    pg.click('#slots .bopt:not(:disabled) >> nth=0'); pg.wait_for_timeout(200)
+    pg.click('#slotNext'); pg.wait_for_timeout(400)
+    pg.fill('#bName', 'Teszt Elek'); pg.fill('#bEmail', 'teszt@pelda.hu'); pg.click('#bookBtn'); pg.wait_for_timeout(300)
+    done = pg.text_content('#bookingDone'); assert 'lefoglalva' in done and 'Teszt Elek' in done, done
+    pg.click('#resetBtn'); pg.wait_for_timeout(200); assert pg.is_visible('#bookingForm')
+    print('aloldali foglaló: rendben')
+    pg.goto(B + '/#nostat'); pg.wait_for_timeout(300)
     # GYIK blokk
     assert pg.get_attribute('#faq-box .faq-toggle', 'aria-expanded') == 'false'
     pg.click('#faq-box .faq-toggle'); assert pg.get_attribute('#faq-box .faq-toggle', 'aria-expanded') == 'true'
