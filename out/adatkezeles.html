@@ -617,6 +617,12 @@ html{scroll-padding-top:88px}
 @media (prefers-reduced-motion:reduce){.shop li,.shop .pimg,.ship-bar i{transition:none}.shop li:hover,.shop li:hover .pimg{transform:none}.cart-l li.new,.qn.bump,.shop li>button.added{animation:none}}
 #cbOpen{background:var(--surface)}
 #cbOpen:hover{background:var(--ink)}
+.sizes{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.sizes label{position:relative;display:inline-flex;align-items:center;min-height:28px;padding:0 7px;border:1.5px solid var(--line-strong);border-radius:var(--r-xs);font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.sizes input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.sizes label:has(input:checked){border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.sizes label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:420px){.sizes{gap:3px}.sizes label{padding:0 5px}}
 .faq-more{margin:32px 0 0;color:var(--muted)}
 .bstep-num,.faq-toggle>i,.bdone .bcheck{corner-shape:round}
 .faq-more a{color:var(--ink);font-weight:700}

@@ -36,11 +36,16 @@ with sync_playwright() as p:
         got = calc(*args); assert got == want, (args, got)
     # Webáruház: hozzáadás, csökkentés, törlés
     pg.click('#t-shop')
+    assert pg.text_content('#cart-n') == 'A kosár üres' and pg.is_disabled('#shop-go'), 'nem üres a kosár'
     pg.click('.shop [data-id="1"]'); pg.click('.shop [data-id="1"]')
-    assert '3 termék' in pg.text_content('#cart-n'), pg.text_content('#cart-n')
-    pg.click('#cart-l [data-id="1"][data-d="-1"]')
-    assert '2 termék' in pg.text_content('#cart-n')
-    pg.click('#cart-l [data-id="0"][data-d="0"]'); pg.wait_for_timeout(300); pg.click('#cart-l [data-id="1"][data-d="0"]'); pg.wait_for_timeout(300)
+    pg.click('.shop label:has-text("500 g")'); assert pg.text_content('.shop li >> nth=2 >> .p').replace('\u00a0', ' ') == '6 290 Ft'
+    pg.click('.shop [data-id="2"]'); pg.click('.shop label:has-text("1 kg")'); pg.click('.shop [data-id="2"]')
+    assert '4 termék' in pg.text_content('#cart-n'), pg.text_content('#cart-n')
+    names = pg.eval_on_selector_all('#cart-l .cn', 'els => els.map(e => e.textContent)'); assert names == ['Brazil Santos', 'Házi keverék, 500 g', 'Házi keverék, 1 kg'], names
+    pg.wait_for_timeout(500); assert pg.text_content('#cart-sum').replace('\u00a0', ' ') in ('25 260 Ft',), pg.text_content('#cart-sum')
+    pg.click('#cart-l [data-id="1-0"][data-d="-1"]'); pg.wait_for_timeout(100)
+    assert '3 termék' in pg.text_content('#cart-n')
+    for k in ('1-0', '2-1', '2-2'): pg.click(f'#cart-l [data-id="{k}"][data-d="0"]'); pg.wait_for_timeout(300)
     assert pg.text_content('#cart-n') == 'A kosár üres' and pg.is_disabled('#shop-go')
     # Foglaló (élő oldalról átemelve)
     pg.click('#t-book')
@@ -55,7 +60,7 @@ with sync_playwright() as p:
     pg.click('#t-shop'); pg.click('.shop [data-id="2"]'); pg.click('#t-calc'); pg.click('#calc-f label:has-text("SUV")')
     pg.click('#t-book'); pg.wait_for_timeout(200)
     assert pg.evaluate("document.querySelectorAll('#services [aria-pressed=true]').length") == 0, 'foglaló nem állt vissza'
-    pg.click('#t-shop'); assert pg.text_content('#cart-n') == 'Kosár: 1 termék', pg.text_content('#cart-n')
+    pg.click('#t-shop'); assert pg.text_content('#cart-n') == 'A kosár üres', pg.text_content('#cart-n')
     pg.click('#t-calc'); assert pg.text_content('#calc-sum').replace('\u00a0', ' ') == '14 000 Ft', pg.text_content('#calc-sum')
     pg.click('#t-shop')
     for i in (2, 1): pg.click(f'.shop [data-id="{i}"]')

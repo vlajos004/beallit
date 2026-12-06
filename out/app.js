@@ -33,7 +33,16 @@
   // Webáruház: kosár darabszámmal, csökkentéssel, törléssel, ingyenes szállítás sávval és apró animációkkal
   var shop = el('p-shop');
   if (shop) {
-    var items = [].map.call(shop.querySelectorAll('.shop li'), function (li, i) { return { id: i, name: li.getAttribute('data-name'), price: +li.getAttribute('data-price') }; });
+    var items = [].map.call(shop.querySelectorAll('.shop li'), function (li, i) { return { id: i, li: li, name: li.getAttribute('data-name'), price: +li.getAttribute('data-price'), sizes: li.querySelectorAll('.sizes input') }; });
+    // minden termék és kiszerelés külön kosársor („2-1” = 3. termék, 2. kiszerelés)
+    var lines = [];
+    items.forEach(function (p) {
+      if (!p.sizes.length) lines.push({ key: p.id + '-0', name: p.name, price: p.price });
+      [].forEach.call(p.sizes, function (r, k) { lines.push({ key: p.id + '-' + k, name: p.name + ', ' + r.getAttribute('data-l'), price: +r.value }); });
+    });
+    var keyOf = function (id) { var p = items[id], r = p.li.querySelector('.sizes input:checked'); return id + '-' + (r ? [].indexOf.call(p.sizes, r) : 0); };
+    var showPrice = function (li, v) { li.querySelector('.p').textContent = ft(v).replace(/ /g, '\u00a0'); };
+    shop.addEventListener('change', function (e) { if (e.target.closest('.sizes')) showPrice(e.target.closest('li'), +e.target.value); });
     var FREE = 15000, cart = {}, prev = {}, shown = 0, raf = 0;
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var tween = function (to) { // a végösszeg felpörög az új értékre
@@ -49,14 +58,14 @@
     };
     var drawCart = function (changed) {
       var n = 0, sum = 0, html = '';
-      items.forEach(function (p) {
-        var q = cart[p.id] || 0; if (!q) return;
+      lines.forEach(function (p) {
+        var q = cart[p.key] || 0; if (!q) return;
         n += q; sum += q * p.price;
-        html += '<li' + (prev[p.id] ? '' : ' class="new"') + '><span class="cn">' + escH(p.name) + '</span>' +
-          '<span class="qty"><button type="button" data-id="' + p.id + '" data-d="-1" aria-label="Eggyel kevesebb: ' + escH(p.name) + '">−</button>' +
-          '<span class="qn' + (changed === p.id ? ' bump' : '') + '">' + q + '</span><button type="button" data-id="' + p.id + '" data-d="1" aria-label="Eggyel több: ' + escH(p.name) + '">+</button></span>' +
+        html += '<li' + (prev[p.key] ? '' : ' class="new"') + '><span class="cn">' + escH(p.name) + '</span>' +
+          '<span class="qty"><button type="button" data-id="' + p.key + '" data-d="-1" aria-label="Eggyel kevesebb: ' + escH(p.name) + '">−</button>' +
+          '<span class="qn' + (changed === p.key ? ' bump' : '') + '">' + q + '</span><button type="button" data-id="' + p.key + '" data-d="1" aria-label="Eggyel több: ' + escH(p.name) + '">+</button></span>' +
           '<span class="cp">' + ft(q * p.price) + '</span>' +
-          '<button type="button" class="del" data-id="' + p.id + '" data-d="0" aria-label="Törlés a kosárból: ' + escH(p.name) + '">×</button></li>';
+          '<button type="button" class="del" data-id="' + p.key + '" data-d="0" aria-label="Törlés a kosárból: ' + escH(p.name) + '">×</button></li>';
       });
       el('cart-l').innerHTML = html;
       prev = JSON.parse(JSON.stringify(cart));
@@ -71,12 +80,12 @@
     };
     shop.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-id]'); if (!b) return;
-      var id = +b.getAttribute('data-id'), d = b.getAttribute('data-d');
+      var d = b.getAttribute('data-d'), id = d === null ? keyOf(+b.getAttribute('data-id')) : b.getAttribute('data-id');
       var go = function () {
         cart[id] = d === null ? (cart[id] || 0) + 1 : d === '0' ? 0 : Math.max(0, (cart[id] || 0) + +d);
         drawCart(id);
         // a kosár újrarajzolásakor a megnyomott gomb eltűnik: a fókusz ugyanarra a gombra, vagy a termék gombjára kerül
-        if (!b.isConnected) (shop.querySelector('#cart-l [data-id="' + id + '"][data-d="' + d + '"]') || shop.querySelector('.shop [data-id="' + id + '"]')).focus();
+        if (!b.isConnected) (shop.querySelector('#cart-l [data-id="' + id + '"][data-d="' + d + '"]') || shop.querySelector('.shop [data-id="' + id.split('-')[0] + '"]')).focus();
       };
       if (d === null && !still) {
         b.classList.remove('added'); void b.offsetWidth; b.classList.add('added');
@@ -87,8 +96,12 @@
       var leaving = d === '0' || (d === '-1' && cart[id] === 1);
       if (leaving && !still) { b.closest('li').classList.add('out'); setTimeout(go, 180); } else go();
     });
-    shop.addEventListener('demo-reset', function () { cart = { 0: 1 }; prev = { 0: 1 }; drawCart(); el('shop-note').hidden = true; });
-    cart = { 0: 1 }; prev = { 0: 1 }; drawCart();
+    shop.addEventListener('demo-reset', function () {
+      cart = {}; prev = {};
+      items.forEach(function (p) { [].forEach.call(p.sizes, function (r) { r.checked = r.defaultChecked; if (r.checked) showPrice(p.li, +r.value); }); });
+      drawCart(); el('shop-note').hidden = true;
+    });
+    drawCart();
     el('shop-go').addEventListener('click', function () { note('shop-note'); });
   }
 

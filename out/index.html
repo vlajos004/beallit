@@ -617,6 +617,12 @@ html{scroll-padding-top:88px}
 @media (prefers-reduced-motion:reduce){.shop li,.shop .pimg,.ship-bar i{transition:none}.shop li:hover,.shop li:hover .pimg{transform:none}.cart-l li.new,.qn.bump,.shop li>button.added{animation:none}}
 #cbOpen{background:var(--surface)}
 #cbOpen:hover{background:var(--ink)}
+.sizes{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.sizes label{position:relative;display:inline-flex;align-items:center;min-height:28px;padding:0 7px;border:1.5px solid var(--line-strong);border-radius:var(--r-xs);font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.sizes input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.sizes label:has(input:checked){border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.sizes label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:420px){.sizes{gap:3px}.sizes label{padding:0 5px}}
 .faq-more{margin:32px 0 0;color:var(--muted)}
 .bstep-num,.faq-toggle>i,.bdone .bcheck{corner-shape:round}
 .faq-more a{color:var(--ink);font-weight:700}
@@ -719,14 +725,14 @@ html{scroll-padding-top:88px}
         <ul class="shop" aria-label="Termékek">
           <li data-name="Etióp Yirgacheffe" data-price="4490"><svg class="pimg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="10" fill="#F6E7DD"/><path d="M16 15h16l2.5 24a2 2 0 0 1-2 2.2h-17a2 2 0 0 1-2-2.2z" fill="#B4552D"/><path d="M16 15l2-5h12l2 5z" fill="#B4552D" opacity=".7"/><rect x="18.5" y="22" width="11" height="10" rx="1.5" fill="#fff" opacity=".92"/><g transform="rotate(25 24 27)"><ellipse cx="24" cy="27" rx="2.6" ry="3.4" fill="#B4552D"/><path d="M24 24c-.6 2-.6 4 0 6" stroke="#fff" stroke-width=".9" fill="none"/></g></svg><span class="n">Etióp Yirgacheffe<span class="t">250 g, szemes</span></span><span class="p">4&nbsp;490&nbsp;Ft</span><button type="button" data-id="0" aria-label="Kosárba: Etióp Yirgacheffe">+</button></li>
           <li data-name="Brazil Santos" data-price="3490"><svg class="pimg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="10" fill="#E4F0E6"/><path d="M16 15h16l2.5 24a2 2 0 0 1-2 2.2h-17a2 2 0 0 1-2-2.2z" fill="#3E7A4F"/><path d="M16 15l2-5h12l2 5z" fill="#3E7A4F" opacity=".7"/><rect x="18.5" y="22" width="11" height="10" rx="1.5" fill="#fff" opacity=".92"/><g transform="rotate(25 24 27)"><ellipse cx="24" cy="27" rx="2.6" ry="3.4" fill="#3E7A4F"/><path d="M24 24c-.6 2-.6 4 0 6" stroke="#fff" stroke-width=".9" fill="none"/></g></svg><span class="n">Brazil Santos<span class="t">250 g, őrölt</span></span><span class="p">3&nbsp;490&nbsp;Ft</span><button type="button" data-id="1" aria-label="Kosárba: Brazil Santos">+</button></li>
-          <li data-name="Házi keverék" data-price="11990"><svg class="pimg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="10" fill="#E3E8FD"/><path d="M16 15h16l2.5 24a2 2 0 0 1-2 2.2h-17a2 2 0 0 1-2-2.2z" fill="#0E1A2B"/><path d="M16 15l2-5h12l2 5z" fill="#0E1A2B" opacity=".7"/><rect x="18.5" y="22" width="11" height="10" rx="1.5" fill="#fff" opacity=".92"/><g transform="rotate(25 24 27)"><ellipse cx="24" cy="27" rx="2.6" ry="3.4" fill="#0E1A2B"/><path d="M24 24c-.6 2-.6 4 0 6" stroke="#fff" stroke-width=".9" fill="none"/></g></svg><span class="n">Házi keverék<span class="t">1 kg, szemes</span></span><span class="p">11&nbsp;990&nbsp;Ft</span><button type="button" data-id="2" aria-label="Kosárba: Házi keverék">+</button></li>
+          <li data-name="Házi keverék" data-price="11990"><svg class="pimg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="10" fill="#E3E8FD"/><path d="M16 15h16l2.5 24a2 2 0 0 1-2 2.2h-17a2 2 0 0 1-2-2.2z" fill="#0E1A2B"/><path d="M16 15l2-5h12l2 5z" fill="#0E1A2B" opacity=".7"/><rect x="18.5" y="22" width="11" height="10" rx="1.5" fill="#fff" opacity=".92"/><g transform="rotate(25 24 27)"><ellipse cx="24" cy="27" rx="2.6" ry="3.4" fill="#0E1A2B"/><path d="M24 24c-.6 2-.6 4 0 6" stroke="#fff" stroke-width=".9" fill="none"/></g></svg><span class="n">Házi keverék<span class="t">szemes</span><span class="sizes" role="radiogroup" aria-label="Kiszerelés: Házi keverék"><label><input type="radio" name="sz-2" value="3290" data-l="250 g">250 g</label><label><input type="radio" name="sz-2" value="6290" data-l="500 g">500 g</label><label><input type="radio" name="sz-2" value="11990" data-l="1 kg" checked>1 kg</label></span></span><span class="p">11&nbsp;990&nbsp;Ft</span><button type="button" data-id="2" aria-label="Kosárba: Házi keverék">+</button></li>
         </ul>
         <ul class="cart-l" id="cart-l" aria-label="Kosár tartalma"></ul>
-        <p class="cart-sum"><span id="cart-n">Kosár: 1 termék</span><strong id="cart-sum">4&nbsp;490&nbsp;Ft</strong></p>
+        <p class="cart-sum"><span id="cart-n">A kosár üres</span><strong id="cart-sum"></strong></p>
         <div class="ship" id="ship"><div class="ship-bar"><i id="ship-f"></i></div><p id="ship-t"></p></div>
         <span class="vh" id="cart-live" aria-live="polite"></span>
         <p class="demo-note" id="shop-note" hidden>Itt jönne a bankkártyás fizetés és a szállítás kiválasztása. Ez csak minta, nem rendeltél semmit. <a href="#ajanlat">Ilyen boltot szeretnék</a></p>
-        <button class="try" id="shop-go" type="button">Tovább a fizetéshez</button>
+        <button class="try" id="shop-go" type="button" disabled>Tovább a fizetéshez</button>
       </div>
       <div role="tabpanel" id="p-calc" aria-labelledby="t-calc" hidden><form class="calc" id="calc-f">
         <div class="card-head"><span class="salon">Minta Autókozmetika</span><span class="tag">Demó</span></div>

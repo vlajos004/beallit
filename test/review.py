@@ -37,7 +37,7 @@ with sync_playwright() as p:
         pg.click('#shop-go'); check(pg, 'webáruház fizetés', w)
         pg.click('#t-calc'); pg.click('#calc-f label:has-text("SUV")'); pg.click('#calc-f .extra >> nth=0'); pg.click('#calc-go'); pg.click('#calc-f .extra >> nth=1'); check(pg, 'kalkulátor', w); shot('7')
         if w == 1440:
-            pg.click('#t-shop'); pg.hover('#cart-l [data-d="-1"] >> nth=0'); pg.wait_for_timeout(300); pg.locator('#cart-l li >> nth=0').screenshot(path='shots4/qty_hover.png'); pg.click('#t-calc')
+            pg.click('#t-shop'); pg.click('.shop [data-id="0"]'); pg.wait_for_timeout(300); pg.hover('#cart-l [data-d="-1"] >> nth=0'); pg.wait_for_timeout(300); pg.locator('#cart-l li >> nth=0').screenshot(path='shots4/qty_hover.png'); pg.click('#t-calc')
         pg.click('#faq-box .faq-toggle'); pg.click('#faq-box summary >> nth=2'); check(pg, 'GYIK nyitva', w)
         if w in (360, 1440): pg.locator('#faq-box').screenshot(path=f'shots4/{w}_gyik.png'); pg.locator('.contact').screenshot(path=f'shots4/{w}_kapcsolat.png'); pg.locator('#munkaink').screenshot(path=f'shots4/{w}_munkaink.png')
         pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
