@@ -806,7 +806,7 @@ def faq_html(groups, title="Gyakori kérdések", side="Ár, határidő, üzemelt
 LD_ORG = {
     "@context": "https://schema.org", "@type": "ProfessionalService", "name": "BeállIT", "url": SITE + "/",
     "logo": SITE + "/icon-192.png", "image": SITE + "/og-image.jpg",
-    "description": "Weboldal, webáruház, online időpontfoglaló, egyedi céges rendszerek és IT-beállítások kisvállalkozásoknak Siófoktól Veszprémig és Székesfehérvárig.",
+    "description": "Weboldal, webáruház, online időpontfoglaló, egyedi céges rendszerek és IT-beállítások vállalkozásoknak Siófoktól Veszprémig és Székesfehérvárig.",
     "telephone": "+36301909700", "email": "info@beallit.hu", "founder": {"@type": "Person", "name": "Varga Lajos"},
     "areaServed": [{"@type": "City", "name": c} for c in AREA] + [{"@type": "Place", "name": "Balaton-part"}],
     "knowsLanguage": "hu", "sameAs": ["https://www.instagram.com/beall.it/"],
@@ -936,7 +936,7 @@ HERO = """<section class="hero" aria-labelledby="hero-title"><div class="wrap">
     </div>
     <figcaption>Kitalált vállalkozások mintái.</figcaption>
   </figure>
-  <p class="lead rise d2">Weboldal, online foglaló, webáruház és céges rendszer kisvállalkozásoknak Siófoktól Veszprémig és Székesfehérvárig.</p>
+  <p class="lead rise d2">Weboldal, online foglaló, webáruház és céges rendszer vállalkozásoknak Siófoktól Veszprémig és Székesfehérvárig.</p>
   <div class="actions rise d3">
     <a class="btn btn-primary" href="#ajanlat">Kérj ingyenes ajánlatot</a>
     <a class="textlink" href="#visszahivas">Szóban könnyebb? Kérj visszahívást</a>
@@ -1042,8 +1042,8 @@ ABOUT = """<section class="about" id="rolunk" aria-labelledby="about-title"><div
 </div></section>
 """
 
-INDEX = page("BeállIT – Weboldal, online foglaló és webáruház kisvállalkozásoknak | Siófok",
-             "Weboldal, webáruház, online foglaló és IT kisvállalkozásoknak Siófoktól Veszprémig és Székesfehérvárig, online bárhonnan. Kérj ingyenes ajánlatot két perc alatt.",
+INDEX = page("BeállIT – Weboldal, online foglaló és webáruház vállalkozásoknak | Siófok",
+             "Weboldal, webáruház, online foglaló és IT vállalkozásoknak Siófoktól Veszprémig és Székesfehérvárig, online bárhonnan. Kérj ingyenes ajánlatot két perc alatt.",
              "/", [LD_ORG, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                  {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a).replace("&nbsp;", " ")}}
                  for _, items in FAQ for q, a in items]}],
@@ -1084,9 +1084,9 @@ def sub_page(path, name, title, desc, h1, lead, facts, incl_title, incl, extra_t
 SUBS = {
     "weboldal-keszites": sub_page(
         "/weboldal-keszites/", "Weboldal-készítés",
-        "Weboldal-készítés kisvállalkozásoknak – Siófok, Veszprém, Székesfehérvár | BeállIT",
+        "Weboldal-készítés vállalkozásoknak – Siófok, Veszprém, Székesfehérvár | BeállIT",
         "Weboldal saját domainnel, telefonra tervezve, 49 990 Ft-tól. Siófokon, Veszprémben, Székesfehérváron és a Balaton-parton személyesen is, online bárhonnan.",
-        "Weboldal-készítés kisvállal&shy;kozásoknak",
+        "Weboldal-készítés vállal&shy;kozásoknak",
         "Bemutatkozó oldal saját domainnel és céges <span class=\"nw\">e-maillel</span>, telefonra tervezve. Az ajánlat mellé ingyenes látványtervet adunk.",
         [("Ár", "49&nbsp;990&nbsp;Ft-tól", "egyszeri díj"), ("Havidíj", "3&nbsp;990&nbsp;Ft-tól", "domain, tárhely, kisebb módosítások"), ("Elkészülés", "néhány naptól", "a mérettől függően 1–2 hétig")],
         "Mit kapsz?",
@@ -1118,9 +1118,9 @@ SUBS = {
         ["Mennyibe kerül egy weboldal vagy egy online foglaló?", "Mennyire kell értenem a technikához?", "Mi történik, ha valami nem működik?"]),
     "webaruhaz-keszites": sub_page(
         "/webaruhaz-keszites/", "Webáruház-készítés",
-        "Webáruház-készítés kisvállalkozásoknak – Siófok, Veszprém, Székesfehérvár | BeállIT",
+        "Webáruház-készítés vállalkozásoknak – Siófok, Veszprém, Székesfehérvár | BeállIT",
         "Webáruház bankkártyás fizetéssel, szállítással és a számlázóprogramoddal összekötve. A platformot a termékeid és az igényeid alapján javasoljuk.",
-        "Webáruház-készítés kisvállal&shy;kozásoknak",
+        "Webáruház-készítés vállal&shy;kozásoknak",
         "Online bolt, ahol a vevőid éjjel-nappal rendelhetnek, te pedig egy helyen látod a rendeléseket.",
         [("Ár", "ajánlat alapján", "ingyenes látványtervvel"), ("Havidíj", "3&nbsp;990&nbsp;Ft-tól", "plusz a platform díja, ha van"), ("Elkészülés", "1–2 héttől", "a termékek számától függően")],
         "Mit kapsz?",
