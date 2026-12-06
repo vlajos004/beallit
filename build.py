@@ -111,9 +111,9 @@ border-radius:var(--r-s);background:none;color:var(--ink);font:700 18px/1.2 'Man
 .total output{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;color:var(--ink)}
 .demo figcaption{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
 
-.sec-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:end;margin-bottom:64px}
-.sec-head h2{grid-column:1/span 6;margin:0}
-.sec-head p{grid-column:7/span 6;margin:0;color:var(--muted)}
+.sec-head{margin-bottom:64px}
+.sec-head h2{margin:0 0 16px}
+.sec-head p{margin:0;color:var(--muted);max-width:60ch}
 .check{list-style:none;margin:0;padding:0}
 .check li{position:relative;padding:4px 0 4px 32px}
 .check li::before{content:"";position:absolute;left:4px;top:12px;width:12px;height:7px;border-left:2px solid var(--accent);
@@ -230,7 +230,7 @@ h3{font-size:25px}
 /* mobilon a gomb a demó alá jön, hogy az első képernyőn legyen; a bevezető mondat (nincs benne link) utána */
 .hero .lead{order:1;margin:24px 0 0}
 .hero .meta{order:2;margin-top:32px}
-.sec-head{gap:16px;margin-bottom:48px}
+.sec-head{gap:0;margin-bottom:48px}
 .offer-row{gap:16px;padding:32px 0}
 .more{grid-template-columns:minmax(0,1fr)}
 .more-title{margin:64px 0 16px}
