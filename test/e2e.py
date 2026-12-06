@@ -30,7 +30,7 @@ with sync_playwright() as p:
     pg.click('#t-calc')
     def calc(size, pack, extra=False):
         pg.click(f'#calc-f label:has-text("{size}")'); pg.click(f'#calc-f label:has-text("{pack}")')
-        if pg.is_checked('#calc-f input[name=extra]') != extra: pg.click('#calc-f .extra')
+        if pg.is_checked('#calc-f input[value="8000"]') != extra: pg.click('#calc-f .extra >> nth=0')
         return pg.text_content('#calc-sum').replace('\u00a0', ' ')
     for args, want in [(("Kisautó", "Teljes"), "14 000 Ft"), (("Közepes", "Külső"), "7 200 Ft"), (("SUV", "Belső", True), "20 600 Ft")]:
         got = calc(*args); assert got == want, (args, got)
@@ -74,7 +74,7 @@ with sync_playwright() as p:
     pg.keyboard.press('Escape')
     # Visszahívás
     pg.evaluate('localStorage.clear()')
-    pg.goto(B + '/weboldal-keszites/#nostat'); pg.focus('#cb-name'); pg.fill('#cb-name', 'Teszt'); pg.fill('#cb-tel', '+36301234567')
+    pg.goto(B + '/weboldal-keszites/#nostat'); pg.click('#cbOpen'); pg.wait_for_selector('#cbDlg[open]'); pg.click('#cb-name'); pg.fill('#cb-name', 'Teszt'); pg.fill('#cb-tel', '+36301234567')
     pg.wait_for_timeout(8200); pg.click('#visszahivas button[type=submit]'); pg.wait_for_timeout(800)
     print('cb-err:', pg.text_content('#cb-err') if pg.query_selector('#cb-err') else '-'); print('visszahívás:', pg.text_content('#visszahivas')[:120] if pg.query_selector('#visszahivas') else 'űrlap lecserélve', '| beküldések:', len(sent))
     br.close()

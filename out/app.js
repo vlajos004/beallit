@@ -66,7 +66,7 @@
   if (calc) {
     calc.addEventListener('input', function () {
       var f = new FormData(calc);
-      el('calc-sum').textContent = ft(Math.round(f.get('pack') * f.get('size') / 100) * 100 + (f.get('extra') ? 8000 : 0));
+      el('calc-sum').textContent = ft(Math.round(f.get('pack') * f.get('size') / 100) * 100 + f.getAll('extra').reduce(function (t, v) { return t + +v; }, 0));
     });
     el('calc-go').addEventListener('click', function () { note('calc-note'); });
   }
@@ -359,6 +359,27 @@
     rv.forEach(function (n) { if (!n.closest('.path')) n.classList.add('rv'); io.observe(n); });
   }
 
+  // Görgetésjelző csík, fejléc-árnyék és az aktív menüpont (az élő oldalról)
+  (function () {
+    var bar = el('progress'), top = document.querySelector('header.top'), tick = false;
+    var links = [].filter.call(document.querySelectorAll('.nav-desk a'), function (a) { var h = a.getAttribute('href').split('#')[1]; return h && el(h); });
+    var secs = links.map(function (a) { return el(a.getAttribute('href').split('#')[1]); });
+    function upd() {
+      tick = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+      if (top) top.classList.toggle('scrolled', window.scrollY > 8);
+      // az a rész aktív, amelyiknek a teteje már a képernyő felső 40%-a fölé ért; az oldal alján az utolsó
+      var cur = -1, line = window.innerHeight * 0.4;
+      secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= line) cur = i; });
+      if (secs.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = secs.length - 1;
+      links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  })();
+
   // díszítő elemek a kapcsolat-dobozok hover-effektjéhez
   document.querySelectorAll('.contact-list a').forEach(function (a) { var fx = document.createElement('span'); fx.className = 'fx'; fx.setAttribute('aria-hidden', 'true'); fx.innerHTML = '<i></i><i></i><i></i><i></i>'; a.appendChild(fx); });
 
@@ -642,8 +663,35 @@
   if (cb) {
     var cbT0 = 0;
     cb.addEventListener('focusin', function () { if (!cbT0) { cbT0 = Date.now(); st('visszahivas-kitoltes', 'Elkezdte a visszahívás-kérést', true); } });
+    // a visszahívás saját ablakban nyílik (mobilon alsó lap), ugyanúgy zár, mint a kérdőív: X, Esc, háttér, „vissza”
+    var cbDlg = el('cbDlg'), cbFrom = null, cbPushed = false, cbY = 0;
+    var cbShut = function () {
+      if (!cbDlg.open) return;
+      var done = function () {
+        cbDlg.classList.remove('closing'); cbDlg.close(); document.documentElement.classList.remove('q-lock');
+        window.scrollTo({ top: cbY, behavior: 'instant' });
+        if (cbFrom) cbFrom.focus({ preventScroll: true });
+      };
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+      cbDlg.classList.add('closing'); setTimeout(done, 200);
+    };
+    var cbClose = function () { if (cbPushed) { cbPushed = false; history.back(); } else cbShut(); };
+    var cbOpen = function (from, src) {
+      if (cbDlg.open) return;
+      cbFrom = from; cbY = window.scrollY;
+      st('visszahivas-forras-' + src, 'Visszahívás megnyitva innen: ' + src, true);
+      document.documentElement.classList.add('q-lock');
+      cbDlg.classList.remove('closing'); cbDlg.showModal();
+      el('cb-title').focus({ preventScroll: true });
+      try { history.pushState({ cbdlg: 1 }, ''); cbPushed = true; } catch (e) {}
+    };
+    window.addEventListener('popstate', function () { cbPushed = false; cbShut(); });
+    el('cbClose').addEventListener('click', cbClose);
+    cbDlg.addEventListener('cancel', function (e) { e.preventDefault(); cbClose(); });
+    cbDlg.addEventListener('click', function (e) { if (e.target === cbDlg) cbClose(); });
+    if (el('cbOpen')) el('cbOpen').addEventListener('click', function () { cbOpen(el('cbOpen'), 'kartya'); });
     document.querySelectorAll('a[href="#visszahivas"]').forEach(function (a) {
-      a.addEventListener('click', function () { st('visszahivas-forras-' + (a.closest('.hero') ? 'hero' : 'egyeb'), 'Visszahívás link', true); setTimeout(function () { el('cb-name').focus({ preventScroll: true }); }, 400); });
+      a.addEventListener('click', function (e) { e.preventDefault(); cbOpen(a, a.closest('.hero') ? 'hero' : a.closest('.page-hero') ? 'aloldal' : 'egyeb'); });
     });
     function cbErr(m) { el('cb-err').textContent = m; }
     cb.addEventListener('submit', function (e) {

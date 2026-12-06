@@ -372,9 +372,9 @@ color:var(--ink);font:700 16px/1.3 'Manrope',sans-serif;text-align:left;cursor:p
 .bopt:hover:not(:disabled) { border-color: var(--accent); }
 .bopt[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
 .bopt:disabled { color: #A3ADBD; text-decoration: line-through; cursor: not-allowed; background: var(--bg); }
-.bfields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bfields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .bfields label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 700; }
-.bfields input { font: 400 1rem 'Manrope',sans-serif; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.bfields input { width: 100%; min-width: 0; font: 400 1rem 'Manrope',sans-serif; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); }
 .bfields input:focus { border-color: var(--accent); outline: none; }
 .booking-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
 .bk-summary { font-size: 0.92rem; color: var(--muted); }
@@ -384,7 +384,7 @@ color:var(--ink);font:700 16px/1.3 'Manrope',sans-serif;text-align:left;cursor:p
 .bdone { padding: 34px 22px; display: grid; gap: 14px; text-align: left; }
 .bdone .bcheck { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 1.5rem; font-weight: 800; }
 .bticket { background: var(--bg); border-radius: 12px; padding: 16px; display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
-@media (max-width: 480px) { .bfields { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .bfields { grid-template-columns: minmax(0, 1fr); } }
 .dayline { margin: 0 0 18px; }
 .dl-read { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 14px; }
 .dl-read strong { white-space: nowrap; font-family: 'Bricolage Grotesque',sans-serif; font-weight: 800; font-size: 1.7rem; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--ink); }
@@ -462,8 +462,10 @@ color:var(--ink);font:700 16px/1.3 'Manrope',sans-serif;text-align:left;cursor:p
 .cart-l .del{grid-column:3;grid-row:1}
 .cart-l .qty{grid-column:1;grid-row:2}
 .cart-l .cp{grid-column:2/4;grid-row:2;text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line-strong);border-radius:var(--r-xs)}
-.qty button{width:32px;height:32px;border:0;background:none;font-size:18px;line-height:1;color:var(--ink);cursor:pointer}
+.qty{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1.5px solid var(--line-strong);border-radius:var(--r-xs)}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 16px}
+.extra small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+.qty button{width:30px;height:30px;border:0;border-radius:calc(var(--r-xs) - 2px);background:none;font-size:18px;line-height:1;color:var(--ink);cursor:pointer}
 .qty span{min-width:20px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .del{width:32px;height:32px;border:0;border-radius:var(--r-xs);background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
 .qty button:hover,.del:hover{background:var(--bg);color:var(--ink)}
@@ -473,7 +475,8 @@ color:var(--ink);font:700 16px/1.3 'Manrope',sans-serif;text-align:left;cursor:p
 @media (max-width:420px){.shop li{grid-template-columns:48px minmax(0,1fr) 40px;row-gap:0}.shop .pimg{grid-row:1/3}.shop .p{grid-column:2;grid-row:2}.shop li>button{grid-column:3;grid-row:1/3}}
 .status::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:oklch(62% .15 150)}
 .status.wip::before{background:var(--signal)}
-.flip .case-incl{grid-column:1/span 6}
+.case+.case{padding-top:96px;border-top:1px solid var(--line)}
+@media (max-width:860px){.case+.case{padding-top:64px}}
 .how{background:var(--ink);color:var(--surface);border-top:0}
 .how h2,.path h3{color:var(--surface)}
 .how-intro,.path p{color:oklch(81% .03 262)}
@@ -507,7 +510,7 @@ color:var(--ink);font:700 16px/1.3 'Manrope',sans-serif;text-align:left;cursor:p
 .contact-list a::after{content:"→";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:#8E9AB2;transition:transform .2s,color .2s}
 .contact-list a:hover{background:transparent;border-radius:12px 22px 12px 22px;transform:translateX(6px)}
 .contact-list a:hover::after{transform:translate(4px,-50%);color:#fff}
-.contact-list a:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.contact-list a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .contact-list .c-mail{--g:linear-gradient(100deg,#1B37C9 0%,#2346E8 45%,#6C8BFF 100%);--fx1:#6C8BFF;--fx2:#FFC531}
 .contact-list .c-ig{--g:linear-gradient(100deg,#FEDA75 0%,#FA7E1E 25%,#D62976 55%,#962FBF 80%,#4F5BD5 100%);--fx1:#D62976;--fx2:#FEDA75}
 .contact-list .c-tel{--g:linear-gradient(100deg,#0F9D58 0%,#22C55E 50%,#0EA5A4 100%);--fx1:#22C55E;--fx2:#B7F7CF}
@@ -545,6 +548,32 @@ color:var(--ink);font:700 16px/1.3 'Manrope',sans-serif;text-align:left;cursor:p
 .faq-in{min-height:0;overflow:hidden;padding:0 32px}
 .faq-box.open .faq-in{padding-bottom:32px}
 .faq-in .faq-list{max-width:820px}
+.ask-actions{display:flex;flex-wrap:wrap;gap:12px}
+.ask-grid .contact{grid-column:8/span 5;margin:0;grid-template-columns:minmax(0,1fr);gap:24px;padding:32px}
+.ask-grid .contact h3{font-size:31.25px}
+.qtop-t{flex:1;font-size:24px;margin:0}
+.qtop-t:focus{outline:none}
+@media (min-width:601px){.cbdlg{width:min(480px,calc(100% - 32px))}}
+.cbdlg .callback{padding:0}
+@media (max-width:600px){.ask-actions .btn{flex:1 1 100%}.ask-grid .contact{padding:24px}}
+.contact{background:none;color:var(--ink);padding:0}
+.contact h3{color:var(--ink)}
+.contact-head p{color:var(--muted)}
+.contact-list a,.contact-list .c-area{background:var(--ink)}
+.ask-grid .contact{padding:0}
+.contact-list .c-gbp{--g:linear-gradient(100deg,#188038 0%,#34A853 40%,#1A73E8 100%);--fx1:#34A853;--fx2:#FBBC04}
+html{scroll-padding-top:88px}
+.top{position:sticky;top:0;z-index:10;transition:box-shadow .3s;animation:drop .6s cubic-bezier(.2,.8,.2,1) backwards}
+.top.scrolled{box-shadow:0 10px 24px -20px oklch(21.61% .0379 257.18 / .6)}
+@keyframes drop{from{transform:translateY(-100%)}}
+.progress{position:fixed;inset:0 0 auto 0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:20;pointer-events:none}
+.nav-desk a{position:relative;transition:color .2s}
+.nav-desk a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:100% 50%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav-desk a:hover::after,.nav-desk a.active::after{transform:scaleX(1);transform-origin:0 50%}
+.nav-desk a.active{color:var(--accent)}
+.logo span{display:inline-block;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.logo:hover span{transform:rotate(-8deg) scale(1.15)}
+@media (prefers-reduced-motion:reduce){.top{animation:none}.progress{display:none}}
 .faq-more{margin:32px 0 0;color:var(--muted)}
 .bstep-num,.faq-toggle>i,.bdone .bcheck{corner-shape:round}
 .faq-more a{color:var(--ink);font-weight:700}
@@ -607,7 +636,8 @@ NAV = [("/#szolgaltatasok", "Szolgáltatások"), ("/#munkaink", "Munkáink"), ("
 
 def header():
     items = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
-    return f"""<header class="top"><div class="wrap">
+    return f"""<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="top"><div class="wrap">
   <a class="logo" href="/">Beáll<span>IT</span></a>
   <nav class="nav-desk" aria-label="Fő menü"><ul>{items}</ul></nav>
   <details class="menu"><summary>Menü</summary><nav aria-label="Fő menü"><ul>{items}<li><a href="#ajanlat">Kérj ajánlatot</a></li></ul></nav></details>
@@ -633,6 +663,31 @@ FOOTER = """<footer class="foot"><div class="wrap">
 </div></footer>
 """
 
+CB_DLG = """<dialog class="qdlg cbdlg" id="cbDlg" aria-labelledby="cb-title">
+  <div class="quote">
+    <div class="qtop"><h3 class="qtop-t" id="cb-title" tabindex="-1">Hívjunk vissza?</h3><button class="qclose" id="cbClose" type="button" aria-label="Bezárás"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="qbody">
+    <form class="callback" id="visszahivas" aria-labelledby="cb-title" novalidate>
+      <p>Add meg a számod, és egy munkanapon belül hívunk. Pár perc beszélgetés, kötelezettség nélkül.</p>
+      <label for="cb-name">Neved</label>
+      <input id="cb-name" name="name" autocomplete="name" maxlength="80">
+      <label for="cb-tel">Telefonszám</label>
+      <input id="cb-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="+36 30 123 4567">
+      <label class="hp" aria-hidden="true">Ezt hagyd üresen<input id="cb-hp" tabindex="-1" autocomplete="off"></label>
+      <fieldset><legend>Mikor hívhatunk?</legend><div class="chips">
+        <label class="chip"><input type="radio" name="when" value="Délelőtt">Délelőtt</label>
+        <label class="chip"><input type="radio" name="when" value="Délután">Délután</label>
+        <label class="chip"><input type="radio" name="when" value="Mindegy" checked>Mindegy</label>
+      </div></fieldset>
+      <p class="fine">A számodat csak a visszahíváshoz használjuk. Részletek az <a href="/adatkezeles.html">adatkezelési tájékoztatóban</a>.</p>
+      <p class="qerr" id="cb-err" role="alert"></p>
+      <button class="btn btn-line" type="submit">Kérem a visszahívást</button>
+    </form>
+    </div>
+  </div>
+</dialog>
+"""
+
 DIALOG = """<dialog class="qdlg" id="qDlg" aria-labelledby="qTitle">
   <div class="quote">
     <div class="qtop"><div class="qbar"><i id="qFill"></i></div><span class="qcount" id="qCount"></span><button class="qclose" id="qClose" type="button" aria-label="Bezárás"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -656,36 +711,23 @@ ASK = """<section class="ask" id="ajanlat" aria-labelledby="ask-title"><div clas
         <li>Weboldalhoz, webáruházhoz és foglalóhoz látványtervet is küldünk</li>
         <li>Egy munkanapon belül válaszolunk</li>
       </ul>
-      <button class="btn btn-primary" id="qOpen" type="button">Kezdjük a kérdőívet</button>
+      <div class="ask-actions">
+        <button class="btn btn-primary" id="qOpen" type="button">Kezdjük a kérdőívet</button>
+        <button class="btn btn-line" id="cbOpen" type="button">Kérj visszahívást</button>
+      </div>
       <p class="qs-hint" id="qsHint" aria-live="polite"></p>
       <p class="promo"><mark>Még 3 hely szabad</mark> a bevezető ajánlatból: az első 5 ügyfél 35% kedvezményt kap.</p>
       <p class="ref">Ismerős ajánlott minket? Írd be a nevét a kérdőív végén: neked 10% kedvezmény, neki egy ingyenes hónap jár.</p>
     </div>
-    <form class="card callback" id="visszahivas" aria-labelledby="cb-title" novalidate>
-      <h3 id="cb-title">Hívjunk vissza?</h3>
-      <p>Add meg a számod, és egy munkanapon belül hívunk. Pár perc beszélgetés, kötelezettség nélkül.</p>
-      <label for="cb-name">Neved</label>
-      <input id="cb-name" name="name" autocomplete="name" maxlength="80">
-      <label for="cb-tel">Telefonszám</label>
-      <input id="cb-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="+36 30 123 4567">
-      <label class="hp" aria-hidden="true">Ezt hagyd üresen<input id="cb-hp" tabindex="-1" autocomplete="off"></label>
-      <fieldset><legend>Mikor hívhatunk?</legend><div class="chips">
-        <label class="chip"><input type="radio" name="when" value="Délelőtt">Délelőtt</label>
-        <label class="chip"><input type="radio" name="when" value="Délután">Délután</label>
-        <label class="chip"><input type="radio" name="when" value="Mindegy" checked>Mindegy</label>
-      </div></fieldset>
-      <p class="fine">A számodat csak a visszahíváshoz használjuk. Részletek az <a href="/adatkezeles.html">adatkezelési tájékoztatóban</a>.</p>
-      <p class="qerr" id="cb-err" role="alert"></p>
-      <button class="btn btn-line" type="submit">Kérem a visszahívást</button>
-    </form>
-  </div>
-  <div class="contact">
-    <div class="contact-head"><h3>Inkább írnál közvetlenül?</h3><p>Ha kérdésed van, vagy nem szeretnél űrlapot kitölteni, itt is elérsz minket. Egy munkanapon belül válaszolunk.</p></div>
-    <div class="contact-list">
-      <a class="c-mail" href="mailto:info@beallit.hu"><small>E-mail</small><b>info@beallit.hu</b></a>
-      <a class="c-ig" href="https://www.instagram.com/beall.it/" target="_blank" rel="noopener noreferrer"><small>Instagram</small><b>@beall.it</b></a>
-      <a class="c-tel" href="tel:+36301909700"><small>Telefon</small><b>+36&nbsp;30&nbsp;190&nbsp;9700</b></a>
-      <div class="c-area"><small>Terület</small><b>Siófok, Veszprém, Székesfehérvár és a Balaton-part; online bárhonnan</b></div>
+    <div class="contact">
+      <div class="contact-head"><h3>Inkább írnál közvetlenül?</h3><p>Ha kérdésed van, vagy nem szeretnél űrlapot kitölteni, itt is elérsz minket. Egy munkanapon belül válaszolunk.</p></div>
+      <div class="contact-list">
+        <a class="c-mail" href="mailto:info@beallit.hu"><small>E-mail</small><b>info@beallit.hu</b></a>
+        <a class="c-ig" href="https://www.instagram.com/beall.it/" target="_blank" rel="noopener noreferrer"><small>Instagram</small><b>@beall.it</b></a>
+        <a class="c-tel" href="tel:+36301909700"><small>Telefon</small><b>+36&nbsp;30&nbsp;190&nbsp;9700</b></a>
+      <a class="c-gbp" href="https://share.google/XuxQ4cTg5DfOlzg6X" target="_blank" rel="noopener noreferrer"><small>Google Cégprofil</small><b>BeállIT a Google-ön</b></a>
+        <div class="c-area"><small>Terület</small><b>Siófok, Veszprém, Székesfehérvár és a Balaton-part; online bárhonnan</b></div>
+      </div>
     </div>
   </div>
 </div></section>
@@ -767,7 +809,7 @@ def ld_service(name, path, desc):
 
 
 def page(title, desc, path, ld, main):
-    return head(title, desc, path, ld) + header() + '<main id="top">\n' + main + ASK + "</main>\n" + FOOTER + DIALOG + "</body>\n</html>\n"
+    return head(title, desc, path, ld) + header() + '<main id="top">\n' + main + ASK + "</main>\n" + FOOTER + DIALOG + CB_DLG + "</body>\n</html>\n"
 
 
 # ---------- Főoldal ----------
@@ -871,7 +913,9 @@ HERO = """<section class="hero" aria-labelledby="hero-title"><div class="wrap">
           <label><input type="radio" name="pack" value="6000">Külső</label>
           <label><input type="radio" name="pack" value="9000">Belső</label>
           <label><input type="radio" name="pack" value="14000" checked>Teljes</label></div></fieldset>
-        <label class="extra"><input type="checkbox" name="extra" value="8000">Kárpittisztítás (+8&nbsp;000&nbsp;Ft)</label>
+        <fieldset><legend>Extrák</legend><div class="extras">
+          <label class="extra"><input type="checkbox" name="extra" value="8000"><span>Kárpittisztítás<small>+8&nbsp;000&nbsp;Ft</small></span></label>
+          <label class="extra"><input type="checkbox" name="extra" value="5000"><span>Viaszolás<small>+5&nbsp;000&nbsp;Ft</small></span></label></div></fieldset>
         <p class="total">Becsült ár <output id="calc-sum" aria-live="polite">14&nbsp;000&nbsp;Ft</output></p>
         <p class="demo-note" id="calc-note" hidden>Itt kérné a vendég az időpontot a kiszámolt áron. Ez csak minta. <a href="#ajanlat">Ilyen kalkulátort szeretnék</a></p>
         <button class="try" id="calc-go" type="button">Időpontot kérek</button>
@@ -943,12 +987,11 @@ WORK = """<section class="work" id="munkaink" aria-labelledby="work-title"><div 
       <p>Az oldal elkészült, a használata még előtte áll, ezért eredményt még nem tudunk mutatni. Ha lesz, ide írjuk.</p>
     </div>
     <div class="card case-incl">
-      <p class="incl-title">Ami elkészült</p>
       <ul class="check"><li>Bemutatkozó weboldal</li><li>Online időpontfoglaló</li><li>Webshop</li></ul>
       <p class="fine">Az ügyfél nevét nem írjuk ki.</p>
     </div>
   </article>
-  <article class="case flip">
+  <article class="case">
     <div class="case-text">
       <p class="status wip">Most készül · mobil autókozmetika</p>
       <h3>Weboldal és foglalási rendszer mobil szolgáltatásnak</h3>
@@ -956,7 +999,6 @@ WORK = """<section class="work" id="munkaink" aria-labelledby="work-title"><div 
       <p>A fejlesztés most zajlik. Ha elkészül, ide írjuk, mi lett belőle.</p>
     </div>
     <div class="card case-incl">
-      <p class="incl-title">Ami készül</p>
       <ul class="check"><li>Weboldal csomagokkal és pontos árakkal</li><li>Online foglalás</li><li>Napi útvonal és munkalista a munkásnak</li><li>Kezelőfelület a naptárhoz, az árakhoz és a tartalomhoz</li></ul>
       <p class="fine">Az ügyfél nevét nem írjuk ki.</p>
     </div>
@@ -971,7 +1013,7 @@ HOW = """<section class="how" id="folyamat" aria-labelledby="how-title"><div cla
     <li style="--i:0"><span class="fl-line" aria-hidden="true"></span><p class="when">kb. 2 perc</p><h3>Kérdőív</h3><p>Elmondod, hogyan dolgozol most, és mi zavar benne. Ingyenes, és nem kötelez semmire.</p><svg class="fa fa-h" viewBox="0 0 60 40" aria-hidden="true"><path class="fa-s" pathLength="1" d="M4 31 C 14 9, 38 2, 54 21"/><path class="fa-t" pathLength="1" d="M44 18 L55 22 L52 10"/></svg><svg class="fa fa-v" viewBox="0 0 130 72" aria-hidden="true"><path class="fa-s" pathLength="1" d="M10 4 C 4 46, 72 28, 116 62"/><path class="fa-t" pathLength="1" d="M103 63 L117 63 L113 50"/></svg></li>
     <li style="--i:1"><span class="fl-line" aria-hidden="true"></span><p class="when">válasz 1 munkanapon belül</p><h3>Ajánlat és látványterv</h3><p>Pontosan leírjuk, mit állítunk be, mennyiért és mikorra, és megmutatjuk, hogyan nézne ki.</p><svg class="fa fa-h" viewBox="0 0 60 40" aria-hidden="true"><path class="fa-s" pathLength="1" d="M4 31 C 14 9, 38 2, 54 21"/><path class="fa-t" pathLength="1" d="M44 18 L55 22 L52 10"/></svg><svg class="fa fa-v" viewBox="0 0 130 72" aria-hidden="true"><path class="fa-s" pathLength="1" d="M10 4 C 4 46, 72 28, 116 62"/><path class="fa-t" pathLength="1" d="M103 63 L117 63 L113 50"/></svg></li>
     <li style="--i:2"><span class="fl-line" aria-hidden="true"></span><p class="when">néhány naptól 1–2 hétig</p><h3>Elkészítés</h3><p>Elkészítjük, és közösen kipróbáljuk, mielőtt élesbe megy.</p><svg class="fa fa-h" viewBox="0 0 60 40" aria-hidden="true"><path class="fa-s" pathLength="1" d="M4 31 C 14 9, 38 2, 54 21"/><path class="fa-t" pathLength="1" d="M44 18 L55 22 L52 10"/></svg><svg class="fa fa-v" viewBox="0 0 130 72" aria-hidden="true"><path class="fa-s" pathLength="1" d="M10 4 C 4 46, 72 28, 116 62"/><path class="fa-t" pathLength="1" d="M103 63 L117 63 L113 50"/></svg></li>
-    <li style="--i:3"><span class="fl-line" aria-hidden="true"></span><p class="when">hibánál max. 2 munkanap</p><h3>Betanítás és támogatás</h3><p>Megmutatjuk a használatát, és később is segítünk, ha elakadsz.</p></li>
+    <li style="--i:3"><span class="fl-line" aria-hidden="true"></span><p class="when">max. 2 munkanap</p><h3>Betanítás és támogatás</h3><p>Megmutatjuk a használatát, és később is segítünk, ha elakadsz.</p></li>
   </ol>
 </div></section>
 """
@@ -1086,7 +1128,7 @@ NOT_FOUND = (head("Ez az oldal nem létezik | BeállIT", "A keresett oldal nem t
   <p>Lehet, hogy elírás van a címben, vagy az oldal közben megszűnt. Innen biztosan tovább tudsz menni:</p>
   <ul class="related"><li><a href="/">Főoldal</a></li>""" + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in SERVICES) + """</ul>
 </div></section>
-""" + ASK + "</main>\n" + FOOTER + DIALOG + "</body>\n</html>\n")
+""" + ASK + "</main>\n" + FOOTER + DIALOG + CB_DLG + "</body>\n</html>\n")
 
 # ---------- Impresszum és adatkezelés: a szöveg az élő oldalról jön, a tárhely Cloudflare-re cserélve ----------
 HATALYOS = "2026. december 4-től"  # élesítéskor az élesítés napjára állítsd
@@ -1112,7 +1154,7 @@ for _a, _b in [("Hatályos: 2026. november 15-től", "Hatályos: " + HATALYOS),
 assert "GitHub" not in _art
 LEGAL = (head("Impresszum és adatkezelési tájékoztató | BeállIT", "A BeállIT (Varga Lajos e.v.) impresszuma és adatkezelési tájékoztatója.", "/adatkezeles.html", LD_ORG)
          + header() + '<main id="top"><section class="legal"><div class="wrap"><article class="legal-text">' + _art
-         + "</article></div></section></main>\n" + FOOTER + DIALOG + "</body>\n</html>\n")
+         + "</article></div></section></main>\n" + FOOTER + DIALOG + CB_DLG + "</body>\n</html>\n")
 
 HEADERS = f"""/*
   Content-Security-Policy: {CSP}; frame-ancestors 'none'
