@@ -1,7 +1,7 @@
 # Konzol/CSP-hibák, belső linkek, demók és kvíz végig (a Web3Forms-hívást elfogjuk, semmi nem megy ki).
 import re, sys, urllib.request
 from playwright.sync_api import sync_playwright
-B = 'http://localhost:8768'
+B = 'http://localhost:8769'
 PAGES = ['/', '/weboldal-keszites/', '/online-idopontfoglalo/', '/webaruhaz-keszites/', '/adatkezeles.html', '/nincs-ilyen']
 bad = []
 with sync_playwright() as p:
@@ -40,7 +40,7 @@ with sync_playwright() as p:
     assert '3 termék' in pg.text_content('#cart-n'), pg.text_content('#cart-n')
     pg.click('#cart-l [data-id="1"][data-d="-1"]')
     assert '2 termék' in pg.text_content('#cart-n')
-    pg.click('#cart-l [data-id="0"][data-d="0"]'); pg.click('#cart-l [data-id="1"][data-d="0"]')
+    pg.click('#cart-l [data-id="0"][data-d="0"]'); pg.wait_for_timeout(300); pg.click('#cart-l [data-id="1"][data-d="0"]'); pg.wait_for_timeout(300)
     assert pg.text_content('#cart-n') == 'A kosár üres' and pg.is_disabled('#shop-go')
     # Foglaló (élő oldalról átemelve)
     pg.click('#t-book')
@@ -50,6 +50,17 @@ with sync_playwright() as p:
     pg.click('#slotNext'); pg.wait_for_timeout(400)
     pg.fill('#bName', 'Teszt Elek'); pg.fill('#bEmail', 'teszt@pelda.hu'); pg.click('#bookBtn'); pg.wait_for_timeout(300)
     done = pg.text_content('#bookingDone'); assert 'lefoglalva' in done and 'Teszt Elek' in done, done
+    # Fülváltáskor a demó elölről indul
+    pg.click('#resetBtn'); pg.click('#services .bopt >> nth=0'); pg.wait_for_timeout(200)
+    pg.click('#t-shop'); pg.click('.shop [data-id="2"]'); pg.click('#t-calc'); pg.click('#calc-f label:has-text("SUV")')
+    pg.click('#t-book'); pg.wait_for_timeout(200)
+    assert pg.evaluate("document.querySelectorAll('#services [aria-pressed=true]').length") == 0, 'foglaló nem állt vissza'
+    pg.click('#t-shop'); assert pg.text_content('#cart-n') == 'Kosár: 1 termék', pg.text_content('#cart-n')
+    pg.click('#t-calc'); assert pg.text_content('#calc-sum').replace('\u00a0', ' ') == '14 000 Ft', pg.text_content('#calc-sum')
+    pg.click('#t-shop')
+    for i in (2, 1): pg.click(f'.shop [data-id="{i}"]')
+    pg.wait_for_timeout(600); assert pg.text_content('#ship-t') == 'Ingyenes a szállítás', pg.text_content('#ship-t')
+    pg.click('#t-book')
     # GYIK blokk
     assert pg.get_attribute('#faq-box .faq-toggle', 'aria-expanded') == 'false'
     pg.click('#faq-box .faq-toggle'); assert pg.get_attribute('#faq-box .faq-toggle', 'aria-expanded') == 'true'

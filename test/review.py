@@ -1,6 +1,6 @@
 # Átnézés kiadás előtt: minden demó-állapotot végigkattint 5 szélességen, és jelzi, ha valami kilóg a dobozából vagy az oldalból.
 from playwright.sync_api import sync_playwright
-B = 'http://localhost:8768/'
+B = 'http://localhost:8769/'
 CHECK = """(sel) => {
   const out = [];
   document.querySelectorAll(sel).forEach(box => {

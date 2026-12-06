@@ -11,12 +11,14 @@
   // ===== Minták a nyitóképen (csak a főoldalon) =====
   var tabs = [].slice.call(document.querySelectorAll('.demo [role=tab]'));
   function pick(t, focus) {
+    var was = t.getAttribute('aria-selected') === 'true';
     tabs.forEach(function (b) {
       var on = b === t;
       b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
       el(b.getAttribute('aria-controls')).hidden = !on;
     });
     if (focus) t.focus();
+    if (!was) el(t.getAttribute('aria-controls')).dispatchEvent(new Event('demo-reset'));
     st('demo-ful-' + t.id.slice(2), 'Minta fül: ' + t.textContent, true);
   }
   tabs.forEach(function (b, i) {
@@ -28,36 +30,65 @@
   });
   function note(id) { var n = el(id); if (n) { n.hidden = false; st('demo-vege-' + id, 'Minta végigpróbálva: ' + id, true); } }
 
-  // Webáruház: kosár darabszámmal, csökkentéssel és törléssel
+  // Webáruház: kosár darabszámmal, csökkentéssel, törléssel, ingyenes szállítás sávval és apró animációkkal
   var shop = el('p-shop');
   if (shop) {
     var items = [].map.call(shop.querySelectorAll('.shop li'), function (li, i) { return { id: i, name: li.getAttribute('data-name'), price: +li.getAttribute('data-price') }; });
-    var cart = { 0: 1 };
-    var drawCart = function () {
+    var FREE = 15000, cart = {}, prev = {}, shown = 0, raf = 0;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var tween = function (to) { // a végösszeg felpörög az új értékre
+      cancelAnimationFrame(raf);
+      var from = shown, t0 = performance.now(), out = el('cart-sum');
+      if (still || from === to) { shown = to; out.textContent = to ? ft(to) : ''; return; }
+      var step = function (t) {
+        var k = Math.min(1, (t - t0) / 350); k = 1 - Math.pow(1 - k, 3);
+        shown = Math.round(from + (to - from) * k); out.textContent = shown ? ft(shown) : '';
+        if (k < 1) raf = requestAnimationFrame(step); else shown = to;
+      };
+      raf = requestAnimationFrame(step);
+    };
+    var drawCart = function (changed) {
       var n = 0, sum = 0, html = '';
       items.forEach(function (p) {
         var q = cart[p.id] || 0; if (!q) return;
         n += q; sum += q * p.price;
-        html += '<li><span class="cn">' + escH(p.name) + '</span>' +
+        html += '<li' + (prev[p.id] ? '' : ' class="new"') + '><span class="cn">' + escH(p.name) + '</span>' +
           '<span class="qty"><button type="button" data-id="' + p.id + '" data-d="-1" aria-label="Eggyel kevesebb: ' + escH(p.name) + '">−</button>' +
-          '<span>' + q + '</span><button type="button" data-id="' + p.id + '" data-d="1" aria-label="Eggyel több: ' + escH(p.name) + '">+</button></span>' +
+          '<span class="qn' + (changed === p.id ? ' bump' : '') + '">' + q + '</span><button type="button" data-id="' + p.id + '" data-d="1" aria-label="Eggyel több: ' + escH(p.name) + '">+</button></span>' +
           '<span class="cp">' + ft(q * p.price) + '</span>' +
           '<button type="button" class="del" data-id="' + p.id + '" data-d="0" aria-label="Törlés a kosárból: ' + escH(p.name) + '">×</button></li>';
       });
       el('cart-l').innerHTML = html;
+      prev = JSON.parse(JSON.stringify(cart));
       el('cart-n').textContent = n ? 'Kosár: ' + n + ' termék' : 'A kosár üres';
-      el('cart-sum').textContent = n ? ft(sum) : '';
+      tween(sum);
+      var left = FREE - sum;
+      el('ship-t').textContent = !n ? 'Ingyenes szállítás ' + ft(FREE) + ' felett' : left > 0 ? 'Még ' + ft(left) + ' az ingyenes szállításig' : 'Ingyenes a szállítás';
+      el('ship-f').style.transform = 'scaleX(' + Math.min(1, sum / FREE) + ')';
+      el('ship').classList.toggle('ok', !!n && left <= 0);
+      el('cart-live').textContent = n ? n + ' termék a kosárban, összesen ' + ft(sum) : 'A kosár üres';
       el('shop-go').disabled = !n;
     };
     shop.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-id]'); if (!b) return;
       var id = +b.getAttribute('data-id'), d = b.getAttribute('data-d');
-      cart[id] = d === null ? (cart[id] || 0) + 1 : d === '0' ? 0 : Math.max(0, (cart[id] || 0) + +d);
-      drawCart();
-      // a kosár újrarajzolásakor a megnyomott gomb eltűnik: a fókusz ugyanarra a gombra, vagy a termék gombjára kerül
-      if (!b.isConnected) (shop.querySelector('#cart-l [data-id="' + id + '"][data-d="' + d + '"]') || shop.querySelector('.shop [data-id="' + id + '"]')).focus();
+      var go = function () {
+        cart[id] = d === null ? (cart[id] || 0) + 1 : d === '0' ? 0 : Math.max(0, (cart[id] || 0) + +d);
+        drawCart(id);
+        // a kosár újrarajzolásakor a megnyomott gomb eltűnik: a fókusz ugyanarra a gombra, vagy a termék gombjára kerül
+        if (!b.isConnected) (shop.querySelector('#cart-l [data-id="' + id + '"][data-d="' + d + '"]') || shop.querySelector('.shop [data-id="' + id + '"]')).focus();
+      };
+      if (d === null && !still) {
+        b.classList.remove('added'); void b.offsetWidth; b.classList.add('added');
+        setTimeout(function () { b.classList.remove('added'); }, 700);
+        var p1 = document.createElement('span'); p1.className = 'plus1'; p1.setAttribute('aria-hidden', 'true'); p1.textContent = '+1';
+        b.parentNode.appendChild(p1); p1.addEventListener('animationend', function () { p1.remove(); });
+      }
+      var leaving = d === '0' || (d === '-1' && cart[id] === 1);
+      if (leaving && !still) { b.closest('li').classList.add('out'); setTimeout(go, 180); } else go();
     });
-    drawCart();
+    shop.addEventListener('demo-reset', function () { cart = { 0: 1 }; prev = { 0: 1 }; drawCart(); el('shop-note').hidden = true; });
+    cart = { 0: 1 }; prev = { 0: 1 }; drawCart();
     el('shop-go').addEventListener('click', function () { note('shop-note'); });
   }
 
@@ -69,6 +100,7 @@
       el('calc-sum').textContent = ft(Math.round(f.get('pack') * f.get('size') / 100) * 100 + f.getAll('extra').reduce(function (t, v) { return t + +v; }, 0));
     });
     el('calc-go').addEventListener('click', function () { note('calc-note'); });
+    el('p-calc').addEventListener('demo-reset', function () { calc.reset(); calc.dispatchEvent(new Event('input')); el('calc-note').hidden = true; });
   }
 
   // Foglaló (az élő oldalról átemelve): szolgáltatás → nap → időpont → adatok. Kitalált adatokkal, semmit nem küld el.
@@ -334,6 +366,14 @@
   // visszagörgetünk rá, hogy ne a lenti rész (Munkáink) legyen előttünk
   function showBooking() { toCard(); }
 
+  el('p-book').addEventListener('demo-reset', function () {
+    state = { service: null, day: null, slot: null, open: 'service' };
+    prevOpen = null;
+    el('bName').value = ''; el('bEmail').value = ''; el('bErr').textContent = '';
+    el('bookingDone').hidden = true;
+    el('bookingForm').hidden = false;
+    render();
+  });
   el('resetBtn').addEventListener('click', function () {
     state = { service: null, day: null, slot: null, open: 'service' };
     prevOpen = null;

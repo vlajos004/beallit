@@ -269,7 +269,7 @@ input,textarea,select{font:inherit}
 
 .case-incl{grid-column:7/span 6;grid-row:1;margin:0;padding:32px}
 .incl-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;margin:0 0 12px}
-.case-incl .check{margin:0 0 16px}
+.case-incl .check{margin:0}
 .case-incl .fine{margin:0}
 .svc-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;font-size:16px;text-underline-offset:5px}
 
@@ -587,6 +587,28 @@ html{scroll-padding-top:88px}
 .top .btn .sm{display:none}
 @media (max-width:860px){.top .btn .sm{display:inline}}
 @media (max-width:380px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#hero-title .it{color:var(--accent)}
+.shop li{position:relative;transition:border-color .2s,box-shadow .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.shop li:hover{border-color:var(--line-strong);transform:translateY(-2px);box-shadow:0 10px 20px -16px oklch(0% 0 0 / .35)}
+.shop .pimg{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.shop li:hover .pimg{transform:rotate(-6deg) scale(1.06)}
+.shop li>button{transition:background .2s,color .2s,border-color .2s}
+.shop li>button.added{animation:pop .4s cubic-bezier(.34,1.56,.64,1);background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.plus1{position:absolute;right:18px;top:2px;font-weight:800;font-size:15px;color:var(--accent);pointer-events:none;animation:plus1 .7s ease-out forwards}
+@keyframes plus1{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-22px)}}
+.cart-l li.new{animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+.cart-l li.out{opacity:0;transform:translateX(12px);transition:opacity .18s,transform .18s}
+.qn.bump{display:inline-block;animation:pop .3s cubic-bezier(.34,1.56,.64,1)}
+.ship{margin:0 0 12px}
+.ship-bar{height:6px;border-radius:3px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.ship-bar i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.8,.2,1),background .3s}
+.ship.ok .ship-bar i{background:oklch(62% .15 150)}
+.ship p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.ship.ok p{color:var(--ink);font-weight:700}
+@media (prefers-reduced-motion:reduce){.shop li,.shop .pimg,.ship-bar i{transition:none}.shop li:hover,.shop li:hover .pimg{transform:none}.cart-l li.new,.qn.bump,.shop li>button.added{animation:none}}
+#cbOpen{background:var(--surface)}
+#cbOpen:hover{background:var(--ink)}
 .faq-more{margin:32px 0 0;color:var(--muted)}
 .bstep-num,.faq-toggle>i,.bdone .bcheck{corner-shape:round}
 .faq-more a{color:var(--ink);font-weight:700}
@@ -827,7 +849,7 @@ def page(title, desc, path, ld, main):
 
 # ---------- Főoldal ----------
 HERO = """<section class="hero" aria-labelledby="hero-title"><div class="wrap">
-  <h1 id="hero-title" class="rise">Beállítjuk a vállalkozásod digitális oldalát.</h1>
+  <h1 id="hero-title" class="rise"><span class="vh">Beállítjuk a vállalkozásod digitális oldalát.</span><span aria-hidden="true">Beáll<span class="it">IT</span>juk a vállalkozásod digitális oldalát.</span></h1>
   <p class="sub rise d1"><strong>Már van oldalad, de nem dolgozik helyetted?</strong> Azt is rendbe tesszük.</p>
   <figure class="demo rise d1">
     <div class="card">
@@ -912,7 +934,9 @@ HERO = """<section class="hero" aria-labelledby="hero-title"><div class="wrap">
           <li data-name="Házi keverék" data-price="11990"><svg class="pimg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="10" fill="#E3E8FD"/><path d="M16 15h16l2.5 24a2 2 0 0 1-2 2.2h-17a2 2 0 0 1-2-2.2z" fill="#0E1A2B"/><path d="M16 15l2-5h12l2 5z" fill="#0E1A2B" opacity=".7"/><rect x="18.5" y="22" width="11" height="10" rx="1.5" fill="#fff" opacity=".92"/><g transform="rotate(25 24 27)"><ellipse cx="24" cy="27" rx="2.6" ry="3.4" fill="#0E1A2B"/><path d="M24 24c-.6 2-.6 4 0 6" stroke="#fff" stroke-width=".9" fill="none"/></g></svg><span class="n">Házi keverék<span class="t">1 kg, szemes</span></span><span class="p">11&nbsp;990&nbsp;Ft</span><button type="button" data-id="2" aria-label="Kosárba: Házi keverék">+</button></li>
         </ul>
         <ul class="cart-l" id="cart-l" aria-label="Kosár tartalma"></ul>
-        <p class="cart-sum" aria-live="polite"><span id="cart-n">Kosár: 1 termék</span><strong id="cart-sum">4&nbsp;490&nbsp;Ft</strong></p>
+        <p class="cart-sum"><span id="cart-n">Kosár: 1 termék</span><strong id="cart-sum">4&nbsp;490&nbsp;Ft</strong></p>
+        <div class="ship" id="ship"><div class="ship-bar"><i id="ship-f"></i></div><p id="ship-t"></p></div>
+        <span class="vh" id="cart-live" aria-live="polite"></span>
         <p class="demo-note" id="shop-note" hidden>Itt jönne a bankkártyás fizetés és a szállítás kiválasztása. Ez csak minta, nem rendeltél semmit. <a href="#ajanlat">Ilyen boltot szeretnék</a></p>
         <button class="try" id="shop-go" type="button">Tovább a fizetéshez</button>
       </div>
@@ -1001,7 +1025,6 @@ WORK = """<section class="work" id="munkaink" aria-labelledby="work-title"><div 
     </div>
     <div class="card case-incl">
       <ul class="check"><li>Bemutatkozó weboldal</li><li>Online időpontfoglaló</li><li>Webshop</li></ul>
-      <p class="fine">Az ügyfél nevét nem írjuk ki.</p>
     </div>
   </article>
   <article class="case">
@@ -1013,7 +1036,6 @@ WORK = """<section class="work" id="munkaink" aria-labelledby="work-title"><div 
     </div>
     <div class="card case-incl">
       <ul class="check"><li>Weboldal csomagokkal és pontos árakkal</li><li>Online foglalás</li><li>Napi útvonal és munkalista a munkásnak</li><li>Kezelőfelület a naptárhoz, az árakhoz és a tartalomhoz</li></ul>
-      <p class="fine">Az ügyfél nevét nem írjuk ki.</p>
     </div>
   </article>
 </div></section>
