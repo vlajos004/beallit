@@ -454,7 +454,9 @@
     var faqSet = function (open) { faqBox.classList.toggle('open', open); faqTog.setAttribute('aria-expanded', open); faqPanel.inert = !open; };
     faqTog.addEventListener('click', function () { var o = !faqBox.classList.contains('open'); faqSet(o); st('gyik-blokk', 'GYIK ' + (o ? 'kinyitva' : 'becsukva'), true); });
     document.querySelectorAll('a[href$="#gyik"]').forEach(function (a) { a.addEventListener('click', function () { faqSet(true); }); });
-    faqSet(location.hash === '#gyik'); // szkript nélkül nyitva marad, így is olvasható
+    // szkript nélkül nyitva marad, így is olvasható; #gyik címmel érkezve kinyílik, de oldalfrissítéskor nem
+    var navT = performance.getEntriesByType ? (performance.getEntriesByType('navigation')[0] || {}).type : '';
+    faqSet(location.hash === '#gyik' && navT !== 'reload');
   }
 
   // ===== Ajánlatkérő =====
