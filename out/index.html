@@ -223,7 +223,10 @@ border-bottom:2px solid var(--ink);transform:translateY(-3px) rotate(45deg);tran
 
 @media (max-width:1200px){h1{font-size:56.8px}}
 @media (max-width:860px){
-.nav-desk,.top .btn{display:none}.menu{display:block}
+.nav-desk{display:none}.menu{display:block;order:2}
+.top .wrap{gap:8px}
+.top .btn{order:1;margin-left:auto;padding:0 16px}
+.top .btn .lg{display:none}
 .wrap{padding:0 24px}
 .top .wrap{min-height:72px}
 h2{font-size:31.25px}
@@ -582,6 +585,8 @@ html{scroll-padding-top:88px}
 .logo span{display:inline-block;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .logo:hover span{transform:rotate(-8deg) scale(1.15)}
 @media (prefers-reduced-motion:reduce){.top{animation:none}.progress{display:none}}
+.top .btn .sm{display:none}
+@media (max-width:860px){.top .btn .sm{display:inline}}
 .faq-more{margin:32px 0 0;color:var(--muted)}
 .bstep-num,.faq-toggle>i,.bdone .bcheck{corner-shape:round}
 .faq-more a{color:var(--ink);font-weight:700}
@@ -597,8 +602,8 @@ html{scroll-padding-top:88px}
 <header class="top"><div class="wrap">
   <a class="logo" href="/">Beáll<span>IT</span></a>
   <nav class="nav-desk" aria-label="Fő menü"><ul><li><a href="/#szolgaltatasok">Szolgáltatások</a></li><li><a href="/#munkaink">Munkáink</a></li><li><a href="/#folyamat">Folyamat</a></li><li><a href="/#rolunk">Rólunk</a></li><li><a href="/#gyik">GYIK</a></li></ul></nav>
-  <details class="menu"><summary>Menü</summary><nav aria-label="Fő menü"><ul><li><a href="/#szolgaltatasok">Szolgáltatások</a></li><li><a href="/#munkaink">Munkáink</a></li><li><a href="/#folyamat">Folyamat</a></li><li><a href="/#rolunk">Rólunk</a></li><li><a href="/#gyik">GYIK</a></li><li><a href="#ajanlat">Kérj ajánlatot</a></li></ul></nav></details>
-  <a class="btn btn-primary btn-small" href="#ajanlat">Kérj ajánlatot</a>
+  <details class="menu"><summary>Menü</summary><nav aria-label="Fő menü"><ul><li><a href="/#szolgaltatasok">Szolgáltatások</a></li><li><a href="/#munkaink">Munkáink</a></li><li><a href="/#folyamat">Folyamat</a></li><li><a href="/#rolunk">Rólunk</a></li><li><a href="/#gyik">GYIK</a></li></ul></nav></details>
+  <a class="btn btn-primary btn-small" href="#ajanlat"><span class="lg">Kérj ajánlatot</span><span class="sm">Ajánlat</span></a>
 </div></header>
 <main id="top">
 <section class="hero" aria-labelledby="hero-title"><div class="wrap">
