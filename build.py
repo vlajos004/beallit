@@ -1172,7 +1172,7 @@ NOT_FOUND = (head("Ez az oldal nem létezik | BeállIT", "A keresett oldal nem t
 """ + ASK + "</main>\n" + FOOTER + DIALOG + CB_DLG + "</body>\n</html>\n")
 
 # ---------- Impresszum és adatkezelés: a szöveg az élő oldalról jön, a tárhely Cloudflare-re cserélve ----------
-HATALYOS = "2026. december 4-től"  # élesítéskor az élesítés napjára állítsd
+HATALYOS = "2026. december 7-től"  # élesítéskor az élesítés napjára állítsd
 CSS += """
 .legal{padding:64px 0 128px}
 .legal-text{max-width:820px}
