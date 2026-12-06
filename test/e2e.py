@@ -1,7 +1,7 @@
 # Konzol/CSP-hibák, belső linkek, demók és kvíz végig (a Web3Forms-hívást elfogjuk, semmi nem megy ki).
 import re, sys, urllib.request
 from playwright.sync_api import sync_playwright
-B = 'http://localhost:8767'
+B = 'http://localhost:8768'
 PAGES = ['/', '/weboldal-keszites/', '/online-idopontfoglalo/', '/webaruhaz-keszites/', '/adatkezeles.html', '/nincs-ilyen']
 bad = []
 with sync_playwright() as p:
