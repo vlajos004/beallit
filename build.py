@@ -1094,14 +1094,17 @@ def sub_page(path, name, title, desc, h1, lead, facts, incl_title, incl, extra_t
     # demo_first: a hirdetésből érkezők a demót keresik, ezért az közvetlenül a hero alatt van, a hero gombja oda visz
     cta = ('<a class="btn btn-primary" href="#probald">Próbáld ki: foglalj egy időpontot</a>\n    <a class="textlink" href="#ajanlat">Kérj ingyenes ajánlatot</a>' if demo_first else
            '<a class="btn btn-primary" href="#ajanlat">Kérj ingyenes ajánlatot</a>\n    <a class="textlink" href="#visszahivas">Szóban könnyebb? Kérj visszahívást</a>')
+    area = f'<p class="area rise d2">{AREA_TEXT}</p>'
+    # demo_first: a gomb a terület-szöveg előtt, hogy kis (alkalmazáson belüli) telefonos nézetben is az első képernyőn legyen
     hero = f"""<section class="page-hero hero-sub" aria-labelledby="ph-title"><div class="wrap">
   <p class="crumb"><a href="/">Főoldal</a> / {name}</p>
   <h1 id="ph-title" class="rise">{h1}</h1>
   <p class="lead rise d1">{lead}</p>
-  <p class="area rise d2">{AREA_TEXT}</p>
+  {'' if demo_first else area}
   <div class="actions rise d3">
     {cta}
   </div>
+  {area if demo_first else ''}
   <dl class="facts">{facts_html}</dl>
 </div></section>
 """
