@@ -1087,32 +1087,43 @@ BOOK_DEMO = ('<figure class="demo demo-sub"><div class="card">'
              + '</div></figure>')
 
 
-def sub_page(path, name, title, desc, h1, lead, facts, incl_title, incl, extra_title, extra, faq_qs):
+def sub_page(path, name, title, desc, h1, lead, facts, incl_title, incl, extra_title, extra, faq_qs, demo_first=False):
     facts_html = "".join(f"<div><dt>{k}</dt><dd>{v}{f'<small>{s}</small>' if s else ''}</dd></div>" for k, v, s in facts)
     others = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in SERVICES if h != path)
-    main = f"""<section class="page-hero hero-sub" aria-labelledby="ph-title"><div class="wrap">
+    related = f'<p class="incl-title">További szolgáltatásaink</p>\n    <ul class="related">{others}</ul>'
+    # demo_first: a hirdetésből érkezők a demót keresik, ezért az közvetlenül a hero alatt van, a hero gombja oda visz
+    cta = ('<a class="btn btn-primary" href="#probald">Próbáld ki: foglalj egy időpontot</a>\n    <a class="textlink" href="#ajanlat">Kérj ingyenes ajánlatot</a>' if demo_first else
+           '<a class="btn btn-primary" href="#ajanlat">Kérj ingyenes ajánlatot</a>\n    <a class="textlink" href="#visszahivas">Szóban könnyebb? Kérj visszahívást</a>')
+    hero = f"""<section class="page-hero hero-sub" aria-labelledby="ph-title"><div class="wrap">
   <p class="crumb"><a href="/">Főoldal</a> / {name}</p>
   <h1 id="ph-title" class="rise">{h1}</h1>
   <p class="lead rise d1">{lead}</p>
   <p class="area rise d2">{AREA_TEXT}</p>
   <div class="actions rise d3">
-    <a class="btn btn-primary" href="#ajanlat">Kérj ingyenes ajánlatot</a>
-    <a class="textlink" href="#visszahivas">Szóban könnyebb? Kérj visszahívást</a>
+    {cta}
   </div>
   <dl class="facts">{facts_html}</dl>
 </div></section>
-<section class="sub-sec alt" id="tartalom" aria-labelledby="incl-title"><div class="wrap sub-grid">
+"""
+    incl_sec = f"""<section class="sub-sec alt" id="tartalom" aria-labelledby="incl-title"><div class="wrap sub-grid">
   <h2 id="incl-title">{incl_title}</h2>
-  <div class="sub-body"><ul class="check">{''.join(f'<li>{x}</li>' for x in incl)}</ul></div>
+  <div class="sub-body"><ul class="check">{''.join(f'<li>{x}</li>' for x in incl)}</ul>{related if demo_first else ''}</div>
 </div></section>
-<section class="sub-sec" aria-labelledby="extra-title"><div class="wrap sub-grid">
+"""
+    extra_sec = f"""<section class="sub-sec" id="probald" aria-labelledby="extra-title"><div class="wrap sub-grid">
   <h2 id="extra-title">{extra_title}</h2>
   <div class="sub-body">{extra}
-    <p class="incl-title">További szolgáltatásaink</p>
-    <ul class="related">{others}</ul>
+    {'' if demo_first else related}
+  </div>
+</div></section>
+""" if demo_first else f"""<section class="sub-sec" aria-labelledby="extra-title"><div class="wrap sub-grid">
+  <h2 id="extra-title">{extra_title}</h2>
+  <div class="sub-body">{extra}
+    {related}
   </div>
 </div></section>
 """
+    main = hero + (extra_sec + incl_sec if demo_first else incl_sec + extra_sec)
     faq = faq_html([("", [(q, FAQ_BY_Q[q]) for q in faq_qs])], "Kérdések", "A leggyakoribb kérdések erről a szolgáltatásról.")
     return page(title, desc, path, ld_service(name, path, desc), main).replace(ASK + "</main>", ASK + faq + "</main>")
 
@@ -1151,7 +1162,7 @@ SUBS = {
          "Egyszeri díj és havidíj, a foglalások után nem fizetsz jutalékot"],
         "Próbáld ki",
         "<p>Foglalj egy időpontot egy kitalált szalonnál: szolgáltatás, nap, időpont, név. Egy perc, és semmit nem küld el.</p>" + BOOK_DEMO,
-        ["Mennyibe kerül egy weboldal vagy egy online foglaló?", "Mennyire kell értenem a technikához?", "Mi történik, ha valami nem működik?"]),
+        ["Mennyibe kerül egy weboldal vagy egy online foglaló?", "Mennyire kell értenem a technikához?", "Mi történik, ha valami nem működik?"], demo_first=True),
     "webaruhaz-keszites": sub_page(
         "/webaruhaz-keszites/", "Webáruház-készítés",
         "Webáruház-készítés vállalkozásoknak – Siófok, Veszprém, Székesfehérvár | BeállIT",

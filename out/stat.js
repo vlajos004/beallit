@@ -63,7 +63,7 @@
     }, true);
 
     // Meddig görget: szakaszok és görgetési mélység
-    var names = { szolgaltatasok: 'Szolgáltatások', munkaink: 'Munkáink', folyamat: 'Folyamat', rolunk: 'Rólunk', tartalom: 'Mit kapsz', ajanlat: 'Ajánlatkérés', gyik: 'GYIK' };
+    var names = { szolgaltatasok: 'Szolgáltatások', munkaink: 'Munkáink', folyamat: 'Folyamat', rolunk: 'Rólunk', tartalom: 'Mit kapsz', probald: 'Próbáld ki (foglaló demó)', ajanlat: 'Ajánlatkérés', gyik: 'GYIK' };
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (x) {
